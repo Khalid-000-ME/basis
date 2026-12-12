@@ -28,3 +28,15 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-sans
 .flow { stroke-dasharray: 4 6; animation: flow 1s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .enter, .flow { animation: none; } .lift, .press { transition: none; } }
 html { scroll-behavior: smooth; }
+.gridbg { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(70% 60% at 50% 0%, #000 40%, transparent 100%); }
+.bento { @apply relative overflow-hidden rounded-2xl border border-[color:var(--rule)] bg-gradient-to-b from-white/[.035] to-transparent p-6 transition-colors hover:border-white/20; }
+@keyframes split { 0%,25% { transform: translate(0,0) scale(1); opacity: 0 } 40%,85% { opacity: 1 } 100% { opacity: 1 } }
+@keyframes one { 0%,25% { opacity: 1; transform: scale(1) } 35%,100% { opacity: 0; transform: scale(.6) } }
+.split-one { animation: one 4s ease-in-out infinite; }
+.split-piece { animation: split 4s ease-in-out infinite; }
+@keyframes pulse-run { from { offset-distance: 0% } to { offset-distance: 100% } }
+.runner { offset-path: path('M 0 20 L 1000 20'); animation: pulse-run 2.8s linear infinite; }
+@keyframes blink { 50% { opacity: .25 } }
+.live::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 9px; background: #4ade80; margin-right: 6px; animation: blink 1.6s infinite; }
+@keyframes typing { from { width: 0 } }
+@media (prefers-reduced-motion: reduce) { .split-one, .split-piece, .runner, .live::before { animation: none } .split-one { opacity: 0 } }

@@ -14,15 +14,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${sans.variable} ${mono.variable} min-h-screen antialiased`}>
+    <html lang="en" className="overflow-x-clip">
+      <body className={`${sans.variable} ${mono.variable} min-h-screen overflow-x-clip antialiased`}>
         <Providers>
           <header className="sticky top-0 z-20 border-b rule bg-[color:var(--paper)]/80 backdrop-blur">
             <nav className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-4">
               <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight"><span className="grid h-6 w-6 place-items-center rounded-md bg-[color:var(--accent)] text-xs text-white">B</span>Basis</Link>
               <Link href="/#how" className="hidden text-sm text-[color:var(--muted)] hover:text-[color:var(--ink)] sm:block">How it works</Link>
               <Link href="/actions" className="text-sm text-[color:var(--muted)] hover:text-[color:var(--ink)]">Corporate actions</Link>
-              <Link href="/ask" className="btn press ml-auto">Ask for your statement</Link>
+              <Link href="/ask" className="btn press ml-auto whitespace-nowrap"><span className="sm:hidden">Ask</span><span className="hidden sm:inline">Ask for your statement</span></Link>
                           </nav>
           </header>
           <main className="mx-auto max-w-6xl px-5 py-8">{children}</main>
