@@ -2,6 +2,7 @@ import Link from 'next/link'
 import AsciiField from '@/components/AsciiField'
 import StatementDoc from '@/components/StatementDoc'
 import SplitChart from '@/components/SplitChart'
+import AddressForm from '@/components/AddressForm'
 import { tokens, multipliers } from '@/lib/data/registry'
 import examples from '../../data/examples.json'
 
@@ -19,15 +20,13 @@ export default async function Landing() {
     <div>
       {/* Hero */}
       <section className="relative grid items-center gap-14 py-14 lg:min-h-[calc(100vh-6rem)] lg:grid-cols-[1fr_1fr] lg:py-0">
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"><AsciiField /></div>
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"><AsciiField /><div className="absolute inset-0 bg-[linear-gradient(90deg,var(--paper)_0%,var(--paper)_38%,transparent_62%)]" /></div>
         <div className="enter relative">
           <span className="pill !bg-[color:var(--panel)]">Statements for tokenized stocks on Base</span>
           <h1 className="mt-6 text-5xl leading-[1.02] sm:text-[4.2rem]">The statement your on-chain stocks <span className="serif text-[1.08em] text-[color:var(--accent)]">never came with.</span></h1>
           <p className="mt-6 max-w-md text-lg text-[color:var(--muted)]">Paste a wallet. Get a brokerage-style statement: holdings, cost basis, P&amp;L, splits and tax lots. Correct even after a stock split.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/ask" className="btn press px-6 py-3 text-base">Get your statement</Link>
-            <Link href={`/w/${DEMO}`} className="btn-ghost press border rule px-6 py-3 text-base">See a sample statement</Link>
-          </div>
+          <div id="start" className="mt-8 max-w-xl scroll-mt-24"><AddressForm sample={DEMO} /></div>
+          <p className="mt-4 text-sm text-[color:var(--muted)]">Prefer to ask? <Link href="/ask" className="font-medium text-[color:var(--accent)] hover:underline">Chat with the Basis agent →</Link></p>
           <div className="num mt-6 text-xs text-[color:var(--muted)]">Covers all {stats.tokens} stocks · free · no sign-up · PDF and CSV</div>
         </div>
         <div className="enter enter-2 relative"><StatementDoc /></div>
@@ -68,8 +67,8 @@ export default async function Landing() {
         <h2 className="text-4xl sm:text-5xl">Your statement, <span className="serif text-[1.1em]">three</span> ways</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {[
-            ['On the web', 'Live statement with tabs for holdings, lots and tax.', `/w/${DEMO}`, 'Open sample'],
-            ['As a PDF', 'Two-page statement to keep, print or send to your accountant.', `/w/${DEMO}`, 'Download from any statement'],
+            ['On the web', 'Live statement with tabs for holdings, purchases and tax.', '/#start', 'Paste your wallet'],
+            ['As a PDF', 'A statement to keep, print or send to your accountant.', '/#start', 'Open yours, then Download PDF'],
             ['In a chat', 'Ask for it in plain English. The agent fetches it and explains it.', '/ask', 'Ask for yours'],
           ].map(([t, d, href, cta]) => (
             <Link key={t} href={href} className="card lift group flex min-h-[200px] flex-col">
@@ -87,7 +86,7 @@ export default async function Landing() {
           <h2 className="text-4xl sm:text-5xl">Get your <span className="serif text-[1.1em]">statement.</span></h2>
           <p className="mt-2 text-white/80">Paste a wallet address. About ten seconds.</p>
         </div>
-        <Link href="/ask" className="press rounded-full bg-white px-7 py-3.5 font-semibold text-black">Get your statement</Link>
+        <Link href="/#start" className="press rounded-full bg-white px-7 py-3.5 font-semibold text-black">Get your statement</Link>
       </section>
     </div>
   )

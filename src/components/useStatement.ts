@@ -1,6 +1,7 @@
 'use client'
 import { useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useState } from 'react'
+import { addRecent } from './recent'
 
 export type Method = 'FIFO' | 'LIFO' | 'HIFO'
 const okey = (a: string) => `basis:overrides:${a.toLowerCase()}`
@@ -27,7 +28,9 @@ export function useStatement(address: string) {
     queryKey: ['stmt', address.toLowerCase(), method, overrides], enabled: ready, placeholderData: p => p,
     queryFn: async () => {
       const r = await fetch(`/api/wallet/${address}?method=${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ overrides }) })
-      const j = await r.json(); if (!r.ok) throw new Error(j.error); return j
+      const j = await r.json(); if (!r.ok) throw new Error(j.error)
+      addRecent(address, j.positions?.reduce((a: number, p: any) => a + (p.value ?? 0), 0) ?? null)
+      return j
     },
   })
   return { ...q, method, setMethod, overrides, setOverride }
