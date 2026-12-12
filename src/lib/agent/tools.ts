@@ -59,7 +59,7 @@ export async function runTool(name: string, args: any, ctx: Ctx): Promise<unknow
         symbol: p.symbol, company: p.name, shares: r2(p.shares), tokens_raw: Number(p.raw) / 1e8, multiplier: p.multiplier,
         valueUsd: r2(p.value), priceSource: p.price.state, pricePerTokenUsd: r2(p.price.usdPerRaw), pricePerShareUsd: p.price.usdPerRaw == null ? null : r2(p.price.usdPerRaw / p.multiplier),
         costUsd: r2(p.costUsd), unrealisedUsd: r2(p.unrealisedUsd), unrealisedPct: p.costUsd ? r2((p.unrealisedUsd / p.costUsd) * 100) : null,
-        corporateActions: p.actions.map((a: any) => ({ kind: a.kind, date: a.effectiveAt ? new Date(a.effectiveAt * 1000).toISOString().slice(0, 10) : null, ratio: a.ratio })),
+        corporateActions: p.actions.map((a: any) => ({ kind: a.kind, date: a.effectiveAt ? new Date(a.effectiveAt * 1000).toISOString().slice(0, 10) : null, multiplierBefore: Math.round(a.ratio ? p.multiplier / a.ratio * 1e8 : 1e8) / 1e8, multiplierAfter: p.multiplier, explanation: a.text })),
         lotsWithAssumedCost: p.assumedLots, tokensWithNoVisibleAcquisition: Number(p.untrackedRaw) / 1e8,
         shareCountingTrackerWouldShowUsd: p.naive && Math.abs(p.multiplier - 1) > 0.01 ? r2(p.naive.value) : undefined,
       })),

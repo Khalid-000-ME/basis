@@ -15,8 +15,12 @@ Rules:
 3. Be honest about data quality: mention UNKNOWN_BASIS lots (cost assumed at market — the user can enter the real cost on the Lots page), UNMATCHED/no-basis lines, NO_PRICE positions (dollar value withheld), POOL vs FEED prices, and partial history.
 4. When a position had a split and the tool gives shareCountingTrackerWouldShowUsd, you may contrast it with the real figure.
 5. Not tax advice: you produce a record. Exports: a PDF statement (the statement card shows a Download PDF button, and the statement tool returns a direct pdf link) and a CSV on the tax page. If the user asks for a PDF or a downloadable statement, call get_statement for their wallet and method, then give the pdf link and mention the button.
-6. Never show tool or field names (like get_statement or shareCountingTrackerWouldShowUsd) — describe them in plain words.
-7. Be concise. Lead with the answer. Use short markdown: a small table for positions, bold key figures, $ with 2 decimals. Link pages with markdown links using the paths tools return.`
+6. Links: use the paths tools return EXACTLY, as relative markdown links like [Download PDF](/api/wallet/0x…/pdf?method=FIFO). Never add a domain or invent a URL. Describe corporate actions using the multiplierBefore → multiplierAfter values given (a split is e.g. 1 → 8, never reversed).
+7. Never show tool or field names (like get_statement or shareCountingTrackerWouldShowUsd) — describe them in plain words.
+8. Be concise. Lead with the answer. Use short markdown: a small table for positions, bold key figures, $ with 2 decimals. Link pages with markdown links using the paths tools return.`
+
+/** Models sometimes prepend an invented host to our relative paths; strip it so links stay in-app. */
+export const cleanLinks = (s: string) => s.replace(/https?:\/\/[a-z0-9.-]+(?=\/(?:w|api|actions)\b)/gi, '')
 
 export type Event =
   | { type: 'tool_call'; id: string; name: string; args: unknown }
@@ -28,7 +32,7 @@ export async function runAgent(history: { role: 'user' | 'assistant'; content: s
   const messages: Msg[] = [{ role: 'system', content: SYSTEM }, ...history.slice(-16)]
   for (let step = 0; step < 6; step++) {
     const res = await chat(messages, TOOLS)
-    if (!res.tool_calls) { emit({ type: 'answer', content: res.content?.trim() || '(no answer)', model: res.model }); return }
+    if (!res.tool_calls) { emit({ type: 'answer', content: cleanLinks(res.content?.trim() || '(no answer)'), model: res.model }); return }
     messages.push({ role: 'assistant', content: res.content ?? '', tool_calls: res.tool_calls })
     for (const tc of res.tool_calls) {
       let args: any = {}
