@@ -36,7 +36,7 @@ function allOverrides() {
 function StatementCard({ r }: { r: any }) {
   if (!r?.positions) return null
   return (
-    <div className="mt-2 overflow-hidden rounded-md border rule bg-white">
+    <div className="mt-2 overflow-hidden rounded-md border rule bg-[color:var(--panel)]">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b rule px-3 py-2 text-xs">
         <span className="num text-[color:var(--muted)]">{r.address.slice(0, 8)}…{r.address.slice(-6)} · {r.method} · history {r.history}</span>
         <span className="flex items-center gap-3">
@@ -123,7 +123,7 @@ export default function Chat() {
   }
 
   return (
-    <div className="flex flex-col rounded-lg border rule bg-white/60">
+    <div className="flex flex-col rounded-lg border rule bg-[color:var(--panel)]">
       <div className="min-h-[220px] space-y-5 p-5">
         {!turns.length && (
           <div className="space-y-3">
@@ -132,7 +132,7 @@ export default function Chat() {
           </div>
         )}
         {turns.map((t, i) => t.role === 'user' ? (
-          <div key={i} className="flex justify-end"><div className="max-w-[85%] rounded-lg bg-[color:var(--ink)] px-4 py-2.5 text-white">{t.content}</div></div>
+          <div key={i} className="flex justify-end"><div className="max-w-[85%] rounded-lg bg-[color:var(--accent)] px-4 py-2.5 text-white">{t.content}</div></div>
         ) : (
           <div key={i} className="max-w-full">
             {!!t.steps?.length && <Steps steps={t.steps} />}
@@ -147,7 +147,7 @@ export default function Chat() {
       </div>
       <form onSubmit={e => { e.preventDefault(); send() }} className="flex gap-2 border-t rule p-3">
         <input value={input} onChange={e => setInput(e.target.value)} disabled={busy} placeholder="e.g. What’s my statement for 0x…? What did I pay for my SanDisk?"
-          className="w-full rounded-md border rule bg-white px-4 py-3 outline-none focus:border-[color:var(--ink)]" />
+          className="w-full rounded-md border rule bg-[color:var(--panel)] px-4 py-3 outline-none focus:border-[color:var(--ink)]" />
         <button className="btn px-5" disabled={busy || !input.trim()}>{busy ? '…' : 'Ask'}</button>
         {turns.length > 0 && <button type="button" className="btn-ghost" disabled={busy} onClick={() => { setTurns([]); localStorage.removeItem(KEY) }}>Clear</button>}
       </form>

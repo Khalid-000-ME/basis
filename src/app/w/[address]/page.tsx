@@ -60,7 +60,7 @@ export default function Holdings({ params }: { params: Promise<{ address: string
       {pos.filter(p => p.naive && p.costUsd && Math.abs(p.multiplier - 1) > 0.01).map(p => {
         const naiveGain = p.naive.value * (Number(p.costedRaw) / Number(p.raw || 1)) - p.costUsd
         return (
-          <div key={p.token} className="grid gap-4 rounded-md border border-[color:var(--ink)] bg-white p-5 sm:grid-cols-2">
+          <div key={p.token} className="grid gap-4 rounded-md border border-[color:var(--ink)] bg-[color:var(--panel)] p-5 sm:grid-cols-2">
             <div>
               <div className="eyebrow">What a share-counting tracker shows for {p.symbol}</div>
               <div className={`num mt-1 text-3xl font-semibold text-[color:var(--bad)]`}>{signed(naiveGain)}</div>

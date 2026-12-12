@@ -7,14 +7,14 @@ export const num = (n: number | null | undefined, d = 4) => n == null || !Number
 export const rawFmt = (raw: string | bigint) => { const s = BigInt(raw).toString().padStart(9, '0'); return `${s.slice(0, -8)}.${s.slice(-8)}` }
 export const date = (ts: number) => new Date(ts * 1000).toISOString().slice(0, 10)
 export const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-4)}`
-export const tone = (n: number | null | undefined) => n == null ? '' : n > 0 ? 'text-[color:var(--accent)]' : n < 0 ? 'text-[color:var(--bad)]' : ''
+export const tone = (n: number | null | undefined) => n == null ? '' : n > 0 ? 'text-[color:var(--good)]' : n < 0 ? 'text-[color:var(--bad)]' : ''
 
 const BADGE: Record<string, string> = {
-  FEED: 'bg-emerald-50 text-emerald-800 border-emerald-300', POOL: 'bg-sky-50 text-sky-800 border-sky-300', NO_PRICE: 'bg-stone-100 text-stone-600 border-stone-300',
-  high: 'bg-emerald-50 text-emerald-800 border-emerald-300', medium: 'bg-sky-50 text-sky-800 border-sky-300',
-  assumed: 'bg-amber-50 text-amber-900 border-amber-400', user: 'bg-violet-50 text-violet-800 border-violet-300', unmatched: 'bg-red-50 text-red-800 border-red-300',
-  SPLIT: 'bg-[color:var(--ink)] text-white border-[color:var(--ink)]', REVERSE_SPLIT: 'bg-[color:var(--ink)] text-white border-[color:var(--ink)]',
-  DIVIDEND: 'bg-emerald-50 text-emerald-800 border-emerald-300', UNKNOWN: 'bg-amber-50 text-amber-900 border-amber-400', PRE_INDEX: 'bg-stone-100 text-stone-600 border-stone-300',
+  FEED: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/30', POOL: 'bg-sky-400/10 text-sky-300 border-sky-400/30', NO_PRICE: 'bg-white/5 text-zinc-400 border-white/15',
+  high: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/30', medium: 'bg-sky-400/10 text-sky-300 border-sky-400/30',
+  assumed: 'bg-amber-400/10 text-amber-300 border-amber-400/30', user: 'bg-sky-400/10 text-sky-300 border-sky-400/30', unmatched: 'bg-red-400/10 text-red-300 border-red-400/30',
+  SPLIT: 'bg-[color:var(--accent)] text-white border-[color:var(--accent)]', REVERSE_SPLIT: 'bg-[color:var(--accent)] text-white border-[color:var(--accent)]',
+  DIVIDEND: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/30', UNKNOWN: 'bg-amber-400/10 text-amber-300 border-amber-400/30', PRE_INDEX: 'bg-white/5 text-zinc-400 border-white/15',
 }
 const LABEL: Record<string, string> = { NO_PRICE: 'NO PRICE', assumed: 'UNKNOWN BASIS', unmatched: 'UNMATCHED', user: 'YOUR ENTRY', high: 'HIGH', medium: 'MEDIUM', PRE_INDEX: 'NO EVENT', REVERSE_SPLIT: 'REVERSE SPLIT' }
 export function Badge({ k, title }: { k: string; title?: string }) {

@@ -11,7 +11,7 @@ function OverrideCell({ lot, value, onSet }: { lot: any; value?: number; onSet: 
   return (
     <form className="flex items-center gap-1" onSubmit={e => { e.preventDefault(); const n = Number(v); if (v.trim() && Number.isFinite(n) && n >= 0) onSet(n) }}>
       <span className="text-xs">$</span>
-      <input value={v} onChange={e => setV(e.target.value)} inputMode="decimal" placeholder="actual cost" className="num w-24 rounded border rule bg-white px-2 py-1 text-sm" />
+      <input value={v} onChange={e => setV(e.target.value)} inputMode="decimal" placeholder="actual cost" className="num w-24 rounded border rule bg-[color:var(--panel)] px-2 py-1 text-sm" />
       <button className="btn-ghost py-1 text-xs">Save</button>
       {value != null && <button type="button" className="text-xs underline" onClick={() => { setV(''); onSet(null) }}>clear</button>}
     </form>

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import Link from 'next/link'
 import Providers from '@/components/Providers'
 import './globals.css'
 
-const sans = IBM_Plex_Sans({ variable: '--font-sans', subsets: ['latin'], weight: ['400', '500', '600', '700'] })
-const mono = IBM_Plex_Mono({ variable: '--font-mono', subsets: ['latin'], weight: ['400', '500', '600'] })
+const sans = Inter({ variable: '--font-sans', subsets: ['latin'] })
+const mono = JetBrains_Mono({ variable: '--font-mono', subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Basis — the statement your self-custodied stocks don’t come with',
@@ -17,9 +17,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${sans.variable} ${mono.variable} min-h-screen antialiased`}>
         <Providers>
-          <header className="border-b rule">
+          <header className="sticky top-0 z-20 border-b rule bg-[color:var(--paper)]/80 backdrop-blur">
             <nav className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-4">
-              <Link href="/" className="text-xl font-bold tracking-tight">Basis<span className="text-[color:var(--accent)]">.</span></Link>
+              <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight"><span className="grid h-6 w-6 place-items-center rounded-md bg-[color:var(--accent)] text-xs text-white">B</span>Basis</Link>
               <Link href="/#how" className="hidden text-sm text-[color:var(--muted)] hover:text-[color:var(--ink)] sm:block">How it works</Link>
               <Link href="/actions" className="text-sm text-[color:var(--muted)] hover:text-[color:var(--ink)]">Corporate actions</Link>
               <Link href="/ask" className="btn press ml-auto">Ask for your statement</Link>

@@ -2,16 +2,16 @@ import AddressForm from '@/components/AddressForm'
 import Chat from '@/components/Chat'
 import examples from '../../../data/examples.json'
 
-export const metadata = { title: 'Ask Basis for your statement' }
+export const metadata = { title: 'Ask Basis' }
 
 export default function Ask() {
   return (
     <section className="space-y-5 pt-4">
       <div className="max-w-3xl space-y-3">
-        <div className="eyebrow">Agent · Nemotron on NVIDIA NIM</div>
-        <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Ask for your statement.</h1>
+        <span className="pill">Nemotron on NVIDIA NIM</span>
+        <h1 className="text-4xl font-medium leading-tight tracking-tight sm:text-5xl">Ask for your statement.</h1>
         <p className="text-lg text-[color:var(--muted)]">
-          Paste a Base address or ENS name. Nemotron does the talking; Basis’s ledger does the maths, so every number comes from on-chain data, not the model.
+          Paste a Base address or ENS name.
         </p>
       </div>
       <Chat />
