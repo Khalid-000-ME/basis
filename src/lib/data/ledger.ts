@@ -22,7 +22,7 @@ export async function statement(wallet: string, method: Method, overrides: Recor
   const [ts, mult, feeds, bal] = await Promise.all([tokens(), multipliers(), feedPrices(), balances(w)])
   const tm = new Map(ts.map(t => [t.address, t]))
   const transfers = transfersOf(w); lap(`${transfers.length} transfers`)
-  const movements: Movement[] = await cached(`moves:${w}:${transfers.length}:${transfers.at(-1)?.txHash ?? ''}`, 7 * 86400_000, async () => {
+  const movements: Movement[] = await cached(`moves:v2:${w}:${transfers.length}:${transfers.at(-1)?.txHash ?? ''}`, 7 * 86400_000, async () => {
     const tl = new Map<string, (t: number) => number>()
     const multAt = (tok: string, t: number) => (tl.get(tok) ?? tl.set(tok, multiplierTimeline(tok, mult[tok] ?? 1)).get(tok)!)(t)
     return toJSON(await attribute(w, transfers, a => tm.has(a), priceAt, multAt))

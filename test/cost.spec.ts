@@ -59,4 +59,24 @@ describe('cost attribution', () => {
     const m = await attribute(W, [tr('0x8', A, W, R, 100000000n), tr('0x8', USDC, R, W, 348_000000n, 6)], isB20, priceAt, mult)
     expect(m[0]).toMatchObject({ direction: 'out', source: 'SALE_USDC', usd: 348 })
   })
+
+  it('LP deposit (stock + USDC out, LP token in) is a move, not a sale', async () => {
+    const LP = '0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee'
+    const m = await attribute(W, [tr('0x9', A, W, R, 100000000n), tr('0x9', USDC, W, R, 349_000000n, 6), tr('0x9', LP, R, W, 10n ** 16n, 18)], isB20, priceAt, mult)
+    expect(m).toHaveLength(1)
+    expect(m[0]).toMatchObject({ direction: 'out', source: 'TRANSFER_OUT' })
+  })
+
+  it('LP withdrawal (LP token out, stock + USDC in) is a transfer in at market, flagged', async () => {
+    const LP = '0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee'
+    const m = await attribute(W, [tr('0xa', LP, W, R, 10n ** 16n, 18), tr('0xa', A, R, W, 100000000n), tr('0xa', USDC, R, W, 349_000000n, 6)], isB20, priceAt, mult)
+    expect(m[0]).toMatchObject({ direction: 'in', source: 'TRANSFER_IN', confidence: 'assumed', usd: 349 })
+  })
+
+  it('swap whose counter-asset price is implausible falls back to market, flagged', async () => {
+    const DUST = '0x00000000000000000000000000000000000000dd'
+    prices[DUST] = 0.000001
+    const m = await attribute(W, [tr('0xb', A, W, R, 100000000n), tr('0xb', DUST, R, W, 10n ** 18n, 18)], isB20, priceAt, mult)
+    expect(m[0]).toMatchObject({ direction: 'out', source: 'SWAP_OTHER', confidence: 'assumed', usd: 349 })
+  })
 })
