@@ -69,7 +69,7 @@ export async function runTool(name: string, args: any, ctx: Ctx): Promise<unknow
         realisedUsd: r2(taxable.reduce((a: number, d: any) => a + (d.gainUsd ?? 0), 0)),
         disposalLinesWithoutBasis: taxable.filter((d: any) => d.gainUsd == null).length,
       },
-      links: { holdings: `/w/${address}`, lots: `/w/${address}/lots`, tax: `/w/${address}/tax` },
+      links: { holdings: `/w/${address}`, lots: `/w/${address}/lots`, tax: `/w/${address}/tax`, pdf: `/api/wallet/${address}/pdf?method=${method}` },
     }
   }
   if (name === 'get_lots') {
