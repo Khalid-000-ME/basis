@@ -108,7 +108,7 @@ export function renderStatementPdf(s: S): Promise<Buffer> {
   const lots = [...s.lots].sort((a: any, b: any) => a.acquiredAt - b.acquiredAt)
   if (!lots.length) note('No acquisitions in the indexed history.')
   else table(
-    [{ h: 'Acquired', w: 54 }, { h: 'Asset', w: 46 }, { h: 'Tokens', w: 60, align: 'right' }, { h: 'Shares then->now', w: 78, align: 'right' }, { h: 'Cost', w: 62, align: 'right' }, { h: 'Cost/share then->now', w: 92, align: 'right' }, { h: 'Basis', w: 58, color: m => m === 'assumed' ? AMBER : INK }, { h: 'Remaining', w: 58, align: 'right' }],
+    [{ h: 'Acquired', w: 54 }, { h: 'Asset', w: 46 }, { h: 'Tokens', w: 60, align: 'right' }, { h: 'Shares then->now', w: 80, align: 'right' }, { h: 'Cost', w: 62, align: 'right' }, { h: '$/share then->now', w: 92, align: 'right' }, { h: 'Basis', w: 58, color: m => m === 'assumed' ? AMBER : INK }, { h: 'Remaining', w: 58, align: 'right' }],
     lots.map((l: any) => {
       const raw = Number(l.rawAmount) / 1e8, m = s.tokens[l.token]?.multiplier ?? 1, ch = Math.abs(l.multAtAcq - m) > 1e-12
       const st = raw * l.multAtAcq, sn = raw * m
@@ -148,6 +148,7 @@ export function renderStatementPdf(s: S): Promise<Buffer> {
   const range = doc.bufferedPageRange()
   for (let i = 0; i < range.count; i++) {
     doc.switchToPage(i)
+    doc.page.margins.bottom = 0 // writing inside the bottom margin must not trigger a new page
     const y = doc.page.height - M + 2
     doc.font('Helvetica').fontSize(7).fillColor(MUTED)
     doc.text(t(`Basis statement  |  ${s.wallet}  |  ${s.method}`), M, y, { width: W / 2, lineBreak: false })
