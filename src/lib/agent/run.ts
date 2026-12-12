@@ -15,7 +15,8 @@ Rules:
 3. Be honest about data quality: mention UNKNOWN_BASIS lots (cost assumed at market — the user can enter the real cost on the Lots page), UNMATCHED/no-basis lines, NO_PRICE positions (dollar value withheld), POOL vs FEED prices, and partial history.
 4. When a position had a split and the tool gives shareCountingTrackerWouldShowUsd, you may contrast it with the real figure.
 5. Not tax advice: you produce a record. For exports point to the tax page link (it has CSV export).
-6. Be concise. Lead with the answer. Use short markdown: a small table for positions, bold key figures, $ with 2 decimals. Link pages with markdown links using the paths tools return.`
+6. Never show tool or field names (like get_statement or shareCountingTrackerWouldShowUsd) — describe them in plain words.
+7. Be concise. Lead with the answer. Use short markdown: a small table for positions, bold key figures, $ with 2 decimals. Link pages with markdown links using the paths tools return.`
 
 export type Event =
   | { type: 'tool_call'; id: string; name: string; args: unknown }
