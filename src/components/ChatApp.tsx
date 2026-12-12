@@ -109,7 +109,6 @@ export default function ChatApp() {
           <button onClick={() => setOpen(true)} className="grid h-9 w-9 place-items-center rounded-full bg-[var(--chip)] md:hidden" aria-label="Show chats"><PanelIcon /></button>
           {collapsed && <button onClick={toggle} className="hidden h-9 w-9 place-items-center rounded-full bg-[var(--chip)] md:grid" aria-label="Expand sidebar"><PanelIcon /></button>}
           <div className="min-w-0 flex-1 truncate text-sm font-medium">{cur?.title ?? 'New chat'}</div>
-          <span className="pill hidden sm:inline-flex">Nemotron on NVIDIA NIM</span>
           <button onClick={create} disabled={busy} className="grid h-9 w-9 place-items-center rounded-full bg-[var(--chip)] text-lg hover:bg-[var(--chip-hover)]" aria-label="New chat">+</button>
         </header>
         <div className="min-h-0 flex-1">

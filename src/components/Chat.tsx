@@ -152,7 +152,7 @@ export default function Chat({ turns, setTurns, busy, setBusy, autoSend }: {
             {t.pending && !t.steps?.length && <div className="animate-pulse text-sm text-[color:var(--muted)]">Thinking…</div>}
             {t.content && <div className="mt-2 text-[15px]"><Markdown>{t.content}</Markdown></div>}
             {t.error && <p className="mt-2 text-sm text-[color:var(--bad)]">Something went wrong: {t.error}</p>}
-            {t.model && <div className="mt-1 font-mono text-[10px] text-[color:var(--muted)]">{t.model.replace('nvidia/', '')} · numbers from Basis tools, not the model</div>}
+            {t.model && <div className="mt-1 font-mono text-[10px] text-[color:var(--muted)]">Numbers from your on-chain statement</div>}
           </div></div>
         ))}
         <div ref={end} />
