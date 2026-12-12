@@ -15,11 +15,17 @@ const LABEL: Record<string, string> = {
   list_corporate_actions: 'Checking corporate actions',
 }
 
-const SUGGESTIONS = [
-  { label: 'Show my statement', text: 'Show my statement for 0xf530937350f022af56141a28d140b1824dafa275' },
-  { label: 'Why is my SanDisk share count 81?', text: 'Wallet 0xf530937350f022af56141a28d140b1824dafa275 — why does it say 81 SanDisk shares when I bought about 10, and did I actually make money?' },
-  { label: 'Realised gains, FIFO vs HIFO', text: 'For 0x1520bd6b94477d69a365e15c6a9254831588059e, what are my realised gains for 2026 under FIFO, and how would HIFO differ?' },
-  { label: 'Which stocks had a split?', text: 'Which tokenized stocks on Base have had a split or other corporate action?' },
+import { getRecent } from './recent'
+const suggestionsFor = (w?: string) => w ? [
+  { label: 'Show my statement', text: `Show my statement for ${w}`, send: true },
+  { label: 'Did I make money?', text: `Did I make money overall on ${w}? Explain any splits.`, send: true },
+  { label: 'My realised gains this year', text: `What are my realised gains for ${new Date().getFullYear()} on ${w}?`, send: true },
+  { label: 'Which stocks have split?', text: 'Which tokenized stocks on Base have had a split or other corporate action?', send: true },
+] : [
+  { label: 'Show my statement', text: 'Show my statement for ', send: false },
+  { label: 'Did I make money?', text: 'Did I make money on ', send: false },
+  { label: 'My realised gains this year', text: `What are my realised gains for ${new Date().getFullYear()} on `, send: false },
+  { label: 'Which stocks have split?', text: 'Which tokenized stocks on Base have had a split or other corporate action?', send: true },
 ]
 
 /** All cost overrides the user entered on Lots pages, so the agent's numbers match theirs. */
@@ -86,11 +92,16 @@ function Steps({ steps }: { steps: Step[] }) {
 
 export type { Turn }
 
-export default function Chat({ turns, setTurns, busy, setBusy }: {
-  turns: Turn[]; setTurns: (f: (t: Turn[]) => Turn[]) => void; busy: boolean; setBusy: (b: boolean) => void
+export default function Chat({ turns, setTurns, busy, setBusy, autoSend }: {
+  turns: Turn[]; setTurns: (f: (t: Turn[]) => Turn[]) => void; busy: boolean; setBusy: (b: boolean) => void; autoSend?: string
 }) {
   const [input, setInput] = useState('')
   const end = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLInputElement>(null)
+  const [wallet, setWallet] = useState<string>()
+  useEffect(() => setWallet(getRecent()[0]?.address), [])
+  const sent = useRef(false)
+  useEffect(() => { if (autoSend && !sent.current && !turns.length) { sent.current = true; send(autoSend) } }) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [turns])
 
   async function send(text = input) {
@@ -128,8 +139,8 @@ export default function Chat({ turns, setTurns, busy, setBusy }: {
           <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center space-y-5 text-center">
             <svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2f6bff" /><rect x="6" y="14" width="12" height="2.4" rx="1.2" fill="#fff" /></svg>
             <h2 className="text-3xl">What do you want to <span className="serif text-[1.1em]">know?</span></h2>
-            <p className="text-sm text-[color:var(--muted)]">Paste a Base address or ENS name. Numbers come from on-chain data, not the model.</p>
-            <div className="flex flex-wrap justify-center gap-2">{SUGGESTIONS.map(s => <button key={s.label} onClick={() => send(s.text)} className="rounded-full bg-[var(--chip)] px-4 py-2 text-left text-sm transition hover:bg-[var(--chip-hover)]">{s.label}</button>)}</div>
+            <p className="text-sm text-[color:var(--muted)]">{wallet ? <>Asking about your last wallet, <span className="num">{wallet.slice(0, 6)}…{wallet.slice(-4)}</span>. Paste another address any time.</> : 'Include your Base wallet address or ENS name in the question.'}</p>
+            <div className="flex flex-wrap justify-center gap-2">{suggestionsFor(wallet).map(s => <button key={s.label} onClick={() => s.send ? send(s.text) : (setInput(s.text), box.current?.focus())} className="rounded-full bg-[var(--chip)] px-4 py-2 text-left text-sm transition hover:bg-[var(--chip-hover)]">{s.label}</button>)}</div>
           </div>
         )}
         {turns.map((t, i) => t.role === 'user' ? (
@@ -147,7 +158,7 @@ export default function Chat({ turns, setTurns, busy, setBusy }: {
         <div ref={end} />
       </div>
       <form onSubmit={e => { e.preventDefault(); send() }} className="m-3 flex items-center gap-2 rounded-full bg-[var(--sunk)] p-1.5 pl-5">
-        <input value={input} onChange={e => setInput(e.target.value)} disabled={busy} placeholder="e.g. What’s my statement for 0x…? What did I pay for my SanDisk?"
+        <input ref={box} value={input} onChange={e => setInput(e.target.value)} disabled={busy} placeholder="Ask about your wallet, e.g. “Show my statement for 0x…”"
           className="w-full bg-transparent py-2 outline-none placeholder:text-[color:var(--muted)]" />
         <button className="btn px-6 py-2.5" disabled={busy || !input.trim()}>{busy ? '…' : 'Ask'}</button>
       </form>

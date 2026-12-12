@@ -13,11 +13,10 @@ export default async function Actions() {
   return (
     <div className="space-y-10">
       <header className="max-w-3xl space-y-3">
-        <span className="pill">Public record · no wallet needed</span>
+        <span className="pill">Splits and dividends</span>
         <h1 className="text-5xl">Corporate actions <span className="serif text-[1.1em]">on Base</span></h1>
         <p className="text-lg text-[color:var(--muted)]">
-          {totals.tokens} tokenized stocks. <b className="text-[color:var(--ink)]">{totals.withAction} have had a corporate action</b>, read live from each token’s
-          on-chain <code>uiMultiplier()</code>. In every case the holder’s token count stayed the same and only the number of shares each token represents changed.
+          <b className="text-[color:var(--ink)]">{totals.withAction} of {totals.tokens} stocks</b> have split or paid a stock dividend. If you held one, your tokens didn’t change; each token just counts as more shares. Your statement adjusts for this automatically.
         </p>
       </header>
 
@@ -33,8 +32,7 @@ export default async function Actions() {
             <div className="space-y-2">
               <p className="text-[15px] leading-relaxed">{a.text}</p>
               <p className="num text-xs text-[color:var(--muted)]">
-                ratio ×{a.ratio?.toPrecision(10)} · block {a.block?.toLocaleString()} · <a className="underline" target="_blank" href={`https://basescan.org/tx/${a.tx}`}>tx {a.tx?.slice(0, 10)}…</a>
-                {a.effectiveAt && a.block ? ' · announced on-chain, effective ' + new Date(a.effectiveAt * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : ''}
+                ×{a.ratio?.toPrecision(6)} · <a className="underline" target="_blank" href={`https://basescan.org/tx/${a.tx}`}>view on Basescan ↗</a>
               </p>
             </div>
           </article>
@@ -43,27 +41,26 @@ export default async function Actions() {
 
       {pre.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold">Adjusted, but no change event found</h2>
+          <h2 className="text-xl font-semibold">Adjusted at an unknown date</h2>
           <p className="max-w-3xl text-sm text-[color:var(--muted)]">
-            These tokens’ multipliers are not 1 today, but no multiplier-change event appears for them in blocks {cursor?.from.toLocaleString()}–{cursor?.to.toLocaleString()}. The value may have been set another way.
-            We show the current value and do not guess a date, a prior value or a cause.
+            Each token of these stocks counts as more than one share today, but we couldn’t find when that changed. Your statement still uses the current number.
           </p>
           <div className="card overflow-x-auto p-0">
             <table className="w-full">
-              <thead><tr><th className="th">Token</th><th className="th">Company</th><th className="th text-right">Multiplier now</th><th className="th">Note</th></tr></thead>
+              <thead><tr><th className="th">Token</th><th className="th">Company</th><th className="th text-right">Shares per token</th><th className="th">Note</th></tr></thead>
               <tbody>{pre.map(a => (
                 <tr key={a.token}><td className="td font-semibold">{a.symbol}</td><td className="td">{a.name}</td><td className="td num text-right">{a.after.toPrecision(9)}</td>
-                  <td className="td text-xs text-[color:var(--muted)]">{a.after > 1.1 ? <><Badge k="UNKNOWN" /> large adjustment; cause not verified, so not labelled a split or a dividend</> : 'consistent with reinvested distributions'}</td></tr>
+                  <td className="td text-xs text-[color:var(--muted)]">{a.after > 1.1 ? <><Badge k="UNKNOWN" /> large change, cause not confirmed</> : 'looks like reinvested dividends'}</td></tr>
               ))}</tbody>
             </table>
           </div>
         </section>
       )}
 
-      <p className="text-xs text-[color:var(--muted)]">
-        Classification is a heuristic: a clean integer ratio ≥ 2 is a split, a small increase under 10% is a reinvested distribution, and everything else, including a 3:2 (×1.5), is labelled UNKNOWN rather than guessed.
-        Indexed blocks {cursor?.from.toLocaleString()}–{cursor?.to.toLocaleString()}.
-      </p>
+      <details className="text-sm text-[color:var(--muted)]">
+        <summary className="cursor-pointer select-none hover:text-[color:var(--ink)]">How are these labelled?</summary>
+        <p className="mt-2 max-w-2xl">A whole-number jump of 2× or more is a split. A small rise under 10% is a reinvested dividend. Anything else is marked UNKNOWN instead of guessed.</p>
+      </details>
     </div>
   )
 }

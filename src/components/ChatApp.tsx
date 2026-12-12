@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Chat, { type Turn } from './Chat'
 
 type Thread = { id: string; title: string; turns: Turn[]; updatedAt: number }
@@ -21,6 +22,8 @@ export default function ChatApp() {
   const [open, setOpen] = useState(false)
   const [ready, setReady] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
+  const params = useSearchParams(), router = useRouter()
+  const [auto, setAuto] = useState<string>()
   useEffect(() => { setCollapsed(localStorage.getItem('basis:sidebar') === 'closed') }, [])
   const toggle = () => setCollapsed(c => { localStorage.setItem('basis:sidebar', c ? 'open' : 'closed'); return !c })
 
@@ -33,6 +36,8 @@ export default function ChatApp() {
       localStorage.removeItem('basis:chat')
     } catch {}
     list = list.map(t => ({ ...t, turns: t.turns.filter(x => !x.pending) }))
+    const q = params.get('q')
+    if (q) { const t = newThread(); list = [t, ...list.filter(x => x.turns.length)]; setAuto(q); router.replace('/ask') }
     if (!list.length) list = [newThread()]
     setThreads(list); setActive(list[0].id); setReady(true)
   }, [])
@@ -108,7 +113,7 @@ export default function ChatApp() {
           <button onClick={create} disabled={busy} className="grid h-9 w-9 place-items-center rounded-full bg-[var(--chip)] text-lg hover:bg-[var(--chip-hover)]" aria-label="New chat">+</button>
         </header>
         <div className="min-h-0 flex-1">
-          {cur && <Chat key={cur.id} turns={cur.turns} setTurns={setTurns} busy={busy} setBusy={setBusy} />}
+          {cur && <Chat key={cur.id} turns={cur.turns} setTurns={setTurns} busy={busy} setBusy={setBusy} autoSend={cur.id === threads[0]?.id ? auto : undefined} />}
         </div>
       </section>
     </div>
