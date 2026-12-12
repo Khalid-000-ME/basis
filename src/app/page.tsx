@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AsciiBackdrop from '@/components/AsciiBackdrop'
 import { tokens, multipliers } from '@/lib/data/registry'
 import examples from '../../data/examples.json'
 
@@ -15,8 +16,10 @@ export default async function Landing() {
 
   return (
     <div className="relative">
+      <div className="stage" aria-hidden><AsciiBackdrop /></div>
+
       {/* Hero */}
-      <section className="grid items-center gap-12 pt-10 lg:grid-cols-[1fr_440px] lg:pt-16">
+      <section className="relative z-10 grid items-center gap-12 pt-10 lg:grid-cols-[1fr_440px] lg:pt-16">
         <div>
           <Link href="/actions" className="enter inline-flex items-center gap-2 rounded-full bg-[color:var(--panel)] px-4 py-1.5 text-xs font-medium text-[color:var(--muted)] hover:text-[color:var(--ink)]">
             <span className="live">{stats.withAction} corporate actions on Base</span><span>→</span>

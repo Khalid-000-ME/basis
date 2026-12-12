@@ -46,3 +46,8 @@ html { scroll-behavior: smooth; }
 .icon-btn { @apply grid h-14 w-14 place-items-center rounded-full bg-[#26272c] text-lg transition hover:bg-[#2f3036]; }
 .icon-btn.on { @apply bg-[color:var(--accent)] text-white; }
 .sheet { @apply rounded-[2rem] bg-[#f4f4f1] p-6 text-[#0b0b0d]; }
+/* ASCII 3D hero backdrop */
+.stage { position: absolute; inset: -3rem -50vw auto; height: 860px; overflow: hidden; pointer-events: none; z-index: 0; display: grid; place-items: center;
+  mask-image: radial-gradient(55% 60% at 50% 45%, #000 35%, transparent 90%); }
+.ascii { margin: 0; font-family: var(--font-mono), monospace; font-size: 13px; line-height: 15px; color: #3f74ff; opacity: .3; white-space: pre; user-select: none; }
+@media (max-width: 640px) { .ascii { font-size: 7px; line-height: 8px; } }
