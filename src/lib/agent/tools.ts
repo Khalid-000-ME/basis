@@ -13,7 +13,7 @@ const methodOf = (m: unknown): Method => m === 'LIFO' || m === 'HIFO' ? m : 'FIF
 
 async function resolve(q: string): Promise<string> {
   const s = String(q ?? '').trim()
-  if (isAddress(s)) return getAddress(s)
+  if (isAddress(s, { strict: false })) return getAddress(s.toLowerCase())
   if (/\.eth$/i.test(s)) {
     const a = await l1.getEnsAddress({ name: normalize(s), coinType: 2147492101n }).catch(() => null) ?? await l1.getEnsAddress({ name: normalize(s) })
     if (a) return a

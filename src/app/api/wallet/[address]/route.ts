@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 300
 
 async function handle(req: Request, address: string, overrides: Record<string, { costUsd: number }>) {
-  if (!isAddress(address)) return NextResponse.json({ error: 'not an address' }, { status: 400 })
+  if (!isAddress(address, { strict: false })) return NextResponse.json({ error: 'not an address' }, { status: 400 })
   const u = new URL(req.url)
   const method = (['FIFO', 'LIFO', 'HIFO'].includes(u.searchParams.get('method') ?? '') ? u.searchParams.get('method') : 'FIFO') as Method
   const extra = (u.searchParams.get('tokens') ?? '').split(',').filter(a => isAddress(a))
