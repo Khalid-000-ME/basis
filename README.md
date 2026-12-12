@@ -13,6 +13,16 @@ Basis:                   42.1 raw × $689 − $31,728 paid       =   −$2,715
 ```
 (Real wallet `0x723a…239e`, which bought SNDKc before the split.)
 
+## Ask for your statement
+
+The home page is a chat. Ask in plain English, for example *"show my statement for 0x…"*, *"what did I pay per share before
+and after the split?"* or *"realised gains for 2026 under HIFO?"*. **NVIDIA Nemotron**
+(`nemotron-3.5-super`, via NVIDIA NIM) answers by calling Basis's tools: statement, lots, realised gains and corporate actions.
+
+The model does the talking; the ledger does the maths. Every number in an answer comes from a tool result, so the
+LLM can't make the share-counting mistake itself. Each tool call shows live in the chat, statement cards render inline,
+and cost overrides you entered on the Lots page are sent along, so the chat's numbers match yours.
+
 ## Pages
 - `/actions`: every multiplier change across all tokens, in plain language, with its on-chain tx. Public, no wallet.
 - `/w/[address]`: holdings, value, cost, unrealised, price badge (`FEED`/`POOL`/`NO PRICE`), corporate-action flags.
@@ -36,7 +46,7 @@ cd basis && npm install
 npm test          # 24 tests: the SNDKc invariant, FIFO/LIFO/HIFO, UNMATCHED, attribution, classification
 npm run dev
 ```
-Add `ALCHEMY_API_KEY` to `.env.local` for full history (see `.env.example`). Data is cached in `.data/basis.sqlite`
+Put `NVIDIA_API_KEY` (chat) and `ALCHEMY_API_KEY` or `ALCHEMY_BASE_MAINNET_URL` (full wallet history) in `.env.local`; see `.env.example`. Data is cached in `.data/basis.sqlite`
 (Node's built-in SQLite; no database server).
 
 Not tax advice. MIT.
