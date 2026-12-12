@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import TypedStatement from '@/components/TypedStatement'
+import AsciiField from '@/components/AsciiField'
 import SplitChart from '@/components/SplitChart'
 import { tokens, multipliers } from '@/lib/data/registry'
 import examples from '../../data/examples.json'
@@ -17,9 +18,10 @@ export default async function Landing() {
   return (
     <div>
       {/* Hero */}
-      <section className="grid items-center gap-12 py-14 lg:min-h-[calc(100vh-6rem)] lg:grid-cols-[1fr_1.05fr] lg:py-0">
-        <div className="enter">
-          <div className="num text-xs text-[color:var(--muted)]">{stats.tokens} tokenized stocks on Base · <Link href="/actions" className="text-sky-400 hover:underline">{stats.withAction} have split or paid out</Link></div>
+      <section className="relative grid items-center gap-12 py-14 lg:min-h-[calc(100vh-6rem)] lg:grid-cols-[1fr_1.05fr] lg:py-0">
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 -z-0 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"><AsciiField /></div>
+        <div className="enter relative">
+          <div className="num text-xs text-[color:var(--muted)]">{stats.tokens} tokenized stocks on Base · <Link href="/actions" className="text-sky-600 hover:underline">{stats.withAction} have split or paid out</Link></div>
           <h1 className="mt-6 text-5xl leading-[1.02] sm:text-7xl">Your stock split.<br /><span className="serif text-[1.08em] text-[color:var(--accent)]">Not your profit.</span></h1>
           <p className="mt-6 max-w-md text-lg text-[color:var(--muted)]">Basis reads your wallet and writes the statement your broker would have: what you paid, what it’s worth, what you really made.</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -27,7 +29,7 @@ export default async function Landing() {
             <Link href={`/w/${DEMO}`} className="btn-ghost press px-6 py-3 text-base">Open a real wallet</Link>
           </div>
         </div>
-        <div className="enter enter-2"><TypedStatement /></div>
+        <div className="enter enter-2 relative"><TypedStatement /></div>
       </section>
 
       {/* Why */}
@@ -37,7 +39,7 @@ export default async function Landing() {
           <div className="dotmatrix text-2xl text-[color:var(--accent)]">1 TOKEN = 8 SHARES</div>
           <h2 className="mt-4 text-4xl sm:text-5xl">The tokens never <span className="serif text-[1.1em]">moved.</span></h2>
           <p className="mt-5 text-lg text-[color:var(--muted)]">When SanDisk split, this wallet kept its 10.17 tokens. They just started counting as 81 shares, and the price stayed per token.</p>
-          <p className="mt-4 text-lg text-[color:var(--muted)]">A tracker multiplies 81 shares by the token price and shows <span className="num whitespace-nowrap text-red-300">+$46,443</span>. Basis keeps every purchase in tokens and shows <span className="num whitespace-nowrap text-white">−$2,492</span>.</p>
+          <p className="mt-4 text-lg text-[color:var(--muted)]">A tracker multiplies 81 shares by the token price and shows <span className="num whitespace-nowrap text-red-700">+$46,443</span>. Basis keeps every purchase in tokens and shows <span className="num whitespace-nowrap font-semibold text-[color:var(--ink)]">−$2,492</span>.</p>
         </div>
       </section>
 

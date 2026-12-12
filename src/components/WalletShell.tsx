@@ -16,14 +16,14 @@ export function WalletShell({ address, data, method, setMethod, children }: { ad
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full text-lg font-semibold text-white" style={{ background: `hsl(${parseInt(address.slice(2, 8), 16) % 360} 70% 45%)` }}>{address.slice(2, 4).toUpperCase()}</span>
           <div className="min-w-0">
             <div className="text-xs text-[color:var(--muted)]">Statement for</div>
-            <h1 className="num truncate text-xl !tracking-tight sm:text-2xl"><a className="hover:text-sky-400" target="_blank" href={`https://basescan.org/address/${address}`} title={address}>{short(address)}</a></h1>
+            <h1 className="num truncate text-xl !tracking-tight sm:text-2xl"><a className="hover:text-sky-600" target="_blank" href={`https://basescan.org/address/${address}`} title={address}>{short(address)}</a></h1>
           </div>
         </div>
         {setMethod && (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             {data && <DownloadPdf address={address} method={method} />}
-            <div className="flex rounded-full bg-[#0f1013] p-1" title="Which lots a sale consumes first. Jurisdictions differ; you choose.">
-              {['FIFO', 'LIFO', 'HIFO'].map(m => <button key={m} onClick={() => setMethod(m)} className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${m === method ? 'bg-white text-black' : 'text-[color:var(--muted)] hover:text-[color:var(--ink)]'}`}>{m}</button>)}
+            <div className="flex rounded-full bg-[var(--sunk)] p-1" title="Which lots a sale consumes first. Jurisdictions differ; you choose.">
+              {['FIFO', 'LIFO', 'HIFO'].map(m => <button key={m} onClick={() => setMethod(m)} className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${m === method ? 'bg-[color:var(--ink)] text-white' : 'text-[color:var(--muted)] hover:text-[color:var(--ink)]'}`}>{m}</button>)}
             </div>
           </div>
         )}
@@ -32,7 +32,7 @@ export function WalletShell({ address, data, method, setMethod, children }: { ad
         {tabs.map(([l, h]) => <Link key={h} href={h} className={`rounded-full px-5 py-2 text-sm font-medium transition ${p === h ? 'bg-[color:var(--accent)] text-white' : 'text-[color:var(--muted)] hover:text-[color:var(--ink)]'}`}>{l}</Link>)}
       </nav>
       {cov && (
-        <div className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs ${cov.mode === 'alchemy' ? 'w-fit bg-emerald-400/10 text-emerald-300' : 'bg-amber-400/10 text-amber-300'}`}>
+        <div className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs ${cov.mode === 'alchemy' ? 'w-fit bg-emerald-400/10 text-emerald-700' : 'bg-amber-400/10 text-amber-700'}`}>
           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${cov.mode === 'alchemy' ? 'bg-emerald-400' : 'bg-amber-400'}`} /><span>
           {cov.mode === 'alchemy'
             ? <>History: complete ERC-20 record via {cov.provider}, through block {cov.to.toLocaleString()}.</>

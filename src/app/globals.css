@@ -1,24 +1,24 @@
 @import "tailwindcss";
-:root { color-scheme: dark; --paper: #111113; --panel: #18191d; --ink: #eef1f8; --rule: rgba(255,255,255,.07); --muted: #8a90a0; --accent: #2f6bff; --good: #4ade80; --warn: #fbbf24; --bad: #f87171; }
+:root { color-scheme: light; --paper: #f6f5f1; --panel: #ffffff; --sunk: #efede7; --chip: #e9e7e0; --chip-hover: #dedbd2; --ink: #121214; --rule: rgba(0,0,0,.08); --muted: #6b6a66; --accent: #2456f5; --good: #15803d; --warn: #b45309; --bad: #dc2626; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-sans), system-ui, sans-serif; letter-spacing: -0.011em; }
 .num { font-variant-numeric: tabular-nums; font-family: var(--font-mono), ui-monospace, monospace; letter-spacing: -0.04em; }
 h1, h2, .font-display { font-family: var(--font-sans), sans-serif; letter-spacing: -0.045em; font-weight: 600; }
 .serif { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 @layer components {
   .rule { @apply border-[color:var(--rule)]; }
-  .card { @apply rounded-3xl border border-[color:var(--rule)] bg-[color:var(--panel)] p-6; }
+  .card { @apply rounded-3xl border border-[color:var(--rule)] bg-[color:var(--panel)] p-6 shadow-[0_1px_2px_rgba(0,0,0,.04)]; }
   .btn { @apply rounded-full bg-[color:var(--accent)] px-5 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-40; }
-  .btn-ghost { @apply rounded-full bg-[color:var(--panel)] px-4 py-1.5 text-sm font-medium hover:bg-[#232429]; }
+  .btn-ghost { @apply rounded-full bg-[color:var(--panel)] px-4 py-1.5 text-sm font-medium hover:bg-[var(--chip-hover)]; }
   .th { font-family: var(--font-mono), monospace; @apply px-4 py-3 text-left text-[10px] font-normal uppercase tracking-[0.08em] text-[color:var(--muted)]; }
   .td { @apply border-t border-[color:var(--rule)] px-4 py-4 align-top text-sm; }
   .eyebrow { font-family: var(--font-mono), monospace; @apply text-[11px] font-normal uppercase tracking-[0.08em] text-[color:var(--muted)]; }
-  .pill { @apply inline-flex items-center gap-2 rounded-md border border-[color:var(--rule)] bg-white/[.03] px-2.5 py-1 text-xs text-[color:var(--muted)]; }
-  .pill::before { content: ''; @apply h-1.5 w-1.5 rounded-full bg-sky-400; }
+  .pill { @apply inline-flex items-center gap-2 rounded-md border border-[color:var(--rule)] bg-black/[.03] px-2.5 py-1 text-xs text-[color:var(--muted)]; }
+  .pill::before { content: ''; @apply h-1.5 w-1.5 rounded-full bg-sky-500; }
   .frame { @apply rounded-[2rem] border border-[color:var(--rule)] bg-[color:var(--panel)]; }
-  .wordmark { background: linear-gradient(180deg,#fff 30%,#a9b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wordmark { background: linear-gradient(180deg,#121214 30%,#2456f5); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .glow { background: radial-gradient(60% 70% at 0% 100%, rgba(47,107,255,.35), transparent 70%), radial-gradient(50% 50% at 100% 0%, rgba(47,107,255,.12), transparent 70%); }
   .lift { transition: transform .2s ease, border-color .2s ease; }
-  .lift:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.2); }
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(0,0,0,.25); }
   .press { transition: transform .12s ease, filter .12s ease; display: inline-block; }
   .press:hover { transform: translateY(-1px); }
   .press:active { transform: translateY(1px) scale(.98); }
@@ -31,7 +31,7 @@ h1, h2, .font-display { font-family: var(--font-sans), sans-serif; letter-spacin
 @media (prefers-reduced-motion: reduce) { .enter, .flow { animation: none; } .lift, .press { transition: none; } }
 html { scroll-behavior: smooth; }
 .gridbg { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(70% 60% at 50% 0%, #000 40%, transparent 100%); }
-.bento { @apply relative overflow-hidden rounded-[2rem] bg-[color:var(--panel)] p-7 transition-colors hover:bg-[#1d1e23]; }
+.bento { @apply relative overflow-hidden rounded-[2rem] bg-[color:var(--panel)] p-7 transition-colors hover:bg-[var(--chip-hover)]; }
 @keyframes split { 0%,25% { transform: translate(0,0) scale(1); opacity: 0 } 40%,85% { opacity: 1 } 100% { opacity: 1 } }
 @keyframes one { 0%,25% { opacity: 1; transform: scale(1) } 35%,100% { opacity: 0; transform: scale(.6) } }
 .split-one { animation: one 4s ease-in-out infinite; }
@@ -43,15 +43,15 @@ html { scroll-behavior: smooth; }
 @keyframes typing { from { width: 0 } }
 @media (prefers-reduced-motion: reduce) { .split-one, .split-piece, .runner, .live::before { animation: none } .split-one { opacity: 0 } }
 
-.icon-btn { @apply grid h-14 w-14 place-items-center rounded-full bg-[#26272c] text-lg transition hover:bg-[#2f3036]; }
+.icon-btn { @apply grid h-14 w-14 place-items-center rounded-full bg-[var(--chip)] text-lg transition hover:bg-[var(--chip-hover)]; }
 .icon-btn.on { @apply bg-[color:var(--accent)] text-white; }
-.sheet { @apply rounded-[2rem] bg-[#f4f4f1] p-6 text-[#0b0b0d]; }
+.sheet { @apply rounded-[2rem] bg-[color:var(--sunk)] p-6 text-[color:var(--ink)]; }
 /* ASCII 3D hero backdrop */
 .stage { position: absolute; inset: -3rem -50vw auto; height: 860px; overflow: hidden; pointer-events: none; z-index: 0; display: grid; place-items: center;
   mask-image: radial-gradient(55% 60% at 50% 45%, #000 35%, transparent 90%); }
 .ascii { margin: 0; font-family: var(--font-mono), monospace; font-size: 13px; line-height: 15px; color: #3f74ff; opacity: .32; transform: translateX(-9vw); white-space: pre; user-select: none; }
 @media (max-width: 640px) { .ascii { font-size: 7px; line-height: 8px; } }
 
-tbody tr { transition: background .15s; } tbody tr:hover { background: rgba(255,255,255,.025); }
+tbody tr { transition: background .15s; } tbody tr:hover { background: rgba(0,0,0,.025); }
 
 .dotmatrix { font-family: var(--font-dots), monospace; font-weight: 900; letter-spacing: .02em; line-height: 1; }

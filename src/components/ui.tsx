@@ -10,11 +10,11 @@ export const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-4)}`
 export const tone = (n: number | null | undefined) => n == null ? '' : n > 0 ? 'text-[color:var(--good)]' : n < 0 ? 'text-[color:var(--bad)]' : ''
 
 const BADGE: Record<string, string> = {
-  FEED: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/30', POOL: 'bg-sky-400/10 text-sky-300 border-sky-400/30', NO_PRICE: 'bg-white/5 text-zinc-400 border-white/15',
-  high: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/30', medium: 'bg-sky-400/10 text-sky-300 border-sky-400/30',
-  assumed: 'bg-amber-400/10 text-amber-300 border-amber-400/30', user: 'bg-sky-400/10 text-sky-300 border-sky-400/30', unmatched: 'bg-red-400/10 text-red-300 border-red-400/30',
+  FEED: 'bg-emerald-400/10 text-emerald-700 border-emerald-400/30', POOL: 'bg-sky-500/10 text-sky-700 border-sky-400/30', NO_PRICE: 'bg-black/5 text-zinc-600 border-black/15',
+  high: 'bg-emerald-400/10 text-emerald-700 border-emerald-400/30', medium: 'bg-sky-500/10 text-sky-700 border-sky-400/30',
+  assumed: 'bg-amber-400/10 text-amber-700 border-amber-400/30', user: 'bg-sky-500/10 text-sky-700 border-sky-400/30', unmatched: 'bg-red-400/10 text-red-700 border-red-400/30',
   SPLIT: 'bg-[color:var(--accent)] text-white border-[color:var(--accent)]', REVERSE_SPLIT: 'bg-[color:var(--accent)] text-white border-[color:var(--accent)]',
-  DIVIDEND: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/30', UNKNOWN: 'bg-amber-400/10 text-amber-300 border-amber-400/30', PRE_INDEX: 'bg-white/5 text-zinc-400 border-white/15',
+  DIVIDEND: 'bg-emerald-400/10 text-emerald-700 border-emerald-400/30', UNKNOWN: 'bg-amber-400/10 text-amber-700 border-amber-400/30', PRE_INDEX: 'bg-black/5 text-zinc-600 border-black/15',
 }
 const LABEL: Record<string, string> = { NO_PRICE: 'NO PRICE', assumed: 'UNKNOWN BASIS', unmatched: 'UNMATCHED', user: 'YOUR ENTRY', high: 'HIGH', medium: 'MEDIUM', PRE_INDEX: 'NO EVENT', REVERSE_SPLIT: 'REVERSE SPLIT' }
 export function Badge({ k, title }: { k: string; title?: string }) {

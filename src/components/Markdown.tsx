@@ -19,7 +19,7 @@ export default function Markdown({ children }: { children: string }) {
       p: ({ children }) => <p className="my-2 leading-relaxed">{children}</p>,
       ul: ({ children }) => <ul className="my-2 list-disc space-y-1 pl-5">{children}</ul>,
       ol: ({ children }) => <ol className="my-2 list-decimal space-y-1 pl-5">{children}</ol>,
-      code: ({ children }) => <code className="rounded bg-white/5 px-1 py-px font-mono text-[0.85em]">{children}</code>,
+      code: ({ children }) => <code className="rounded bg-black/5 px-1 py-px font-mono text-[0.85em]">{children}</code>,
       em: ({ children }) => <em className="text-[color:var(--muted)]">{children}</em>,
     }}>{children}</ReactMarkdown>
   )
