@@ -7,7 +7,6 @@ import { tokens, multipliers } from '@/lib/data/registry'
 import examples from '../../data/examples.json'
 
 export const revalidate = 600
-const DEMO = examples[0].address
 
 export default async function Landing() {
   let stats = { tokens: 498, withAction: 18, withFeed: 13 }
