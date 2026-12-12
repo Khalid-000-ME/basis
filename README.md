@@ -28,6 +28,9 @@ and cost overrides you entered on the Lots page are sent along, so the chat's nu
 - `/w/[address]`: holdings, value, cost, unrealised, price badge (`FEED`/`POOL`/`NO PRICE`), corporate-action flags.
 - `/w/[address]/lots`: every lot in raw units, with shares and cost per share then → now. `UNKNOWN BASIS` rows take a manual cost.
 - `/w/[address]/tax`: FIFO/LIFO/HIFO, year filter, CSV export. `UNMATCHED` and `UNKNOWN` lines stay in.
+- **PDF statement:** a *Download PDF* button on every statement page and on the chat's statement card, or just ask the chat for a PDF.
+  The A4 statement has a summary, holdings, corporate actions (with the share-counting tracker figure for contrast), every tax lot,
+  and realised gains by tax year, rendered from the same ledger as the pages. Costs you entered on the Lots page are included.
 
 ## How it works
 - **Corporate actions** come from the token's own multiplier-update event
