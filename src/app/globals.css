@@ -1,18 +1,19 @@
 @import "tailwindcss";
-:root { color-scheme: dark; --paper: #0a0b0f; --panel: #12141a; --ink: #eef1f8; --rule: rgba(255,255,255,.09); --muted: #8a90a0; --accent: #2f6bff; --good: #4ade80; --warn: #fbbf24; --bad: #f87171; }
+:root { color-scheme: dark; --paper: #0b0b0d; --panel: #18191d; --ink: #eef1f8; --rule: rgba(255,255,255,.07); --muted: #8a90a0; --accent: #2f6bff; --good: #4ade80; --warn: #fbbf24; --bad: #f87171; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-sans), system-ui, sans-serif; letter-spacing: -0.005em; }
-.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono), ui-monospace, monospace; }
+.num { font-variant-numeric: tabular-nums; }
+.font-display, h1, h2 { font-family: var(--font-display), var(--font-sans), sans-serif; letter-spacing: -0.02em; }
 @layer components {
   .rule { @apply border-[color:var(--rule)]; }
-  .card { @apply rounded-xl border border-[color:var(--rule)] bg-[color:var(--panel)] p-5; }
-  .btn { @apply rounded-lg bg-[color:var(--accent)] px-4 py-2 text-sm font-medium text-white shadow-[0_0_24px_-4px_rgba(47,107,255,.7)] hover:brightness-110 disabled:opacity-40; }
-  .btn-ghost { @apply rounded-lg border border-[color:var(--rule)] bg-white/[.04] px-3 py-1.5 text-sm hover:bg-white/[.08]; }
+  .card { @apply rounded-3xl border border-[color:var(--rule)] bg-[color:var(--panel)] p-6; }
+  .btn { @apply rounded-full bg-[color:var(--accent)] px-5 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-40; }
+  .btn-ghost { @apply rounded-full bg-[color:var(--panel)] px-4 py-1.5 text-sm font-medium hover:bg-[#232429]; }
   .th { @apply border-b border-[color:var(--rule)] px-3 py-2 text-left text-[11px] font-medium uppercase tracking-wider text-[color:var(--muted)]; }
   .td { @apply border-b border-[color:var(--rule)] px-3 py-2 align-top text-sm; }
   .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.14em] text-[color:var(--muted)]; }
   .pill { @apply inline-flex items-center gap-2 rounded-md border border-[color:var(--rule)] bg-white/[.03] px-2.5 py-1 text-xs text-[color:var(--muted)]; }
   .pill::before { content: ''; @apply h-1.5 w-1.5 rounded-full bg-sky-400; }
-  .frame { @apply rounded-2xl border border-[color:var(--rule)] bg-[color:var(--panel)] shadow-[0_40px_120px_-40px_rgba(47,107,255,.45)]; }
+  .frame { @apply rounded-[2rem] border border-[color:var(--rule)] bg-[color:var(--panel)]; }
   .wordmark { background: linear-gradient(180deg,#fff 30%,#a9b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .glow { background: radial-gradient(60% 70% at 0% 100%, rgba(47,107,255,.35), transparent 70%), radial-gradient(50% 50% at 100% 0%, rgba(47,107,255,.12), transparent 70%); }
   .lift { transition: transform .2s ease, border-color .2s ease; }
@@ -29,7 +30,7 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-sans
 @media (prefers-reduced-motion: reduce) { .enter, .flow { animation: none; } .lift, .press { transition: none; } }
 html { scroll-behavior: smooth; }
 .gridbg { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(70% 60% at 50% 0%, #000 40%, transparent 100%); }
-.bento { @apply relative overflow-hidden rounded-2xl border border-[color:var(--rule)] bg-gradient-to-b from-white/[.035] to-transparent p-6 transition-colors hover:border-white/20; }
+.bento { @apply relative overflow-hidden rounded-[2rem] bg-[color:var(--panel)] p-7 transition-colors hover:bg-[#1d1e23]; }
 @keyframes split { 0%,25% { transform: translate(0,0) scale(1); opacity: 0 } 40%,85% { opacity: 1 } 100% { opacity: 1 } }
 @keyframes one { 0%,25% { opacity: 1; transform: scale(1) } 35%,100% { opacity: 0; transform: scale(.6) } }
 .split-one { animation: one 4s ease-in-out infinite; }
@@ -40,3 +41,7 @@ html { scroll-behavior: smooth; }
 .live::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 9px; background: #4ade80; margin-right: 6px; animation: blink 1.6s infinite; }
 @keyframes typing { from { width: 0 } }
 @media (prefers-reduced-motion: reduce) { .split-one, .split-piece, .runner, .live::before { animation: none } .split-one { opacity: 0 } }
+
+.icon-btn { @apply grid h-14 w-14 place-items-center rounded-full bg-[#26272c] text-lg transition hover:bg-[#2f3036]; }
+.icon-btn.on { @apply bg-[color:var(--accent)] text-white; }
+.sheet { @apply rounded-[2rem] bg-[#f4f4f1] p-6 text-[#0b0b0d]; }

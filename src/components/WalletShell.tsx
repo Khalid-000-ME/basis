@@ -14,7 +14,7 @@ export function WalletShell({ address, data, method, setMethod, children }: { ad
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="eyebrow">Statement for</div>
-          <h1 className="num text-xl font-semibold sm:text-2xl"><a className="hover:underline" target="_blank" href={`https://basescan.org/address/${address}`}>{address}</a></h1>
+          <h1 className="num break-all !font-[family-name:var(--font-sans)] text-xl font-semibold tracking-normal sm:text-2xl"><a className="hover:underline" target="_blank" href={`https://basescan.org/address/${address}`}>{address}</a></h1>
         </div>
         {setMethod && (
           <div className="flex flex-wrap items-center gap-2 text-sm">
