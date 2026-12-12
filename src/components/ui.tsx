@@ -18,9 +18,9 @@ const BADGE: Record<string, string> = {
 }
 const LABEL: Record<string, string> = { NO_PRICE: 'NO PRICE', assumed: 'UNKNOWN BASIS', unmatched: 'UNMATCHED', user: 'YOUR ENTRY', high: 'HIGH', medium: 'MEDIUM', PRE_INDEX: 'NO EVENT', REVERSE_SPLIT: 'REVERSE SPLIT' }
 export function Badge({ k, title }: { k: string; title?: string }) {
-  return <span title={title} className={`inline-block whitespace-nowrap rounded border px-1.5 py-px font-mono text-[10px] font-semibold tracking-wider ${BADGE[k] ?? BADGE.NO_PRICE}`}>{LABEL[k] ?? k}</span>
+  return <span title={title} className={`inline-block whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium tracking-wide ${BADGE[k] ?? BADGE.NO_PRICE}`}>{LABEL[k] ?? k}</span>
 }
 
 export function Stat({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode }) {
-  return <div><div className="eyebrow">{label}</div><div className="num mt-1 text-2xl font-semibold">{value}</div>{sub && <div className="mt-0.5 text-xs text-[color:var(--muted)]">{sub}</div>}</div>
+  return <div className="rounded-3xl bg-[color:var(--panel)] p-5"><div className="eyebrow">{label}</div><div className="num mt-3 text-[28px] font-medium leading-none">{value}</div>{sub && <div className="mt-2 text-xs text-[color:var(--muted)]">{sub}</div>}</div>
 }

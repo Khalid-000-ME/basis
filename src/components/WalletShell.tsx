@@ -11,28 +11,33 @@ export function WalletShell({ address, data, method, setMethod, children }: { ad
   const cov = data?.coverage
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="eyebrow">Statement for</div>
-          <h1 className="num break-all !font-[family-name:var(--font-sans)] text-xl font-semibold tracking-normal sm:text-2xl"><a className="hover:underline" target="_blank" href={`https://basescan.org/address/${address}`}>{address}</a></h1>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[2rem] bg-[color:var(--panel)] p-4 pr-5">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full text-lg font-semibold text-white" style={{ background: `hsl(${parseInt(address.slice(2, 8), 16) % 360} 70% 45%)` }}>{address.slice(2, 4).toUpperCase()}</span>
+          <div className="min-w-0">
+            <div className="text-xs text-[color:var(--muted)]">Statement for</div>
+            <h1 className="num truncate text-xl !tracking-tight sm:text-2xl"><a className="hover:text-sky-400" target="_blank" href={`https://basescan.org/address/${address}`} title={address}>{short(address)}</a></h1>
+          </div>
         </div>
         {setMethod && (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             {data && <DownloadPdf address={address} method={method} />}
-            <span className="text-[color:var(--muted)]" title="Which lots a sale consumes first. Jurisdictions differ; you choose.">Lot method</span>
-            {['FIFO', 'LIFO', 'HIFO'].map(m => <button key={m} onClick={() => setMethod(m)} className={m === method ? 'btn py-1.5' : 'btn-ghost'}>{m}</button>)}
+            <div className="flex rounded-full bg-[#0f1013] p-1" title="Which lots a sale consumes first. Jurisdictions differ; you choose.">
+              {['FIFO', 'LIFO', 'HIFO'].map(m => <button key={m} onClick={() => setMethod(m)} className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${m === method ? 'bg-white text-black' : 'text-[color:var(--muted)] hover:text-[color:var(--ink)]'}`}>{m}</button>)}
+            </div>
           </div>
         )}
       </div>
-      <nav className="flex gap-1 border-b rule">
-        {tabs.map(([l, h]) => <Link key={h} href={h} className={`-mb-px border-b-2 px-4 py-2 text-sm ${p === h ? 'border-[color:var(--ink)] font-semibold' : 'border-transparent text-[color:var(--muted)] hover:text-[color:var(--ink)]'}`}>{l}</Link>)}
+      <nav className="flex w-fit gap-1 rounded-full bg-[color:var(--panel)] p-1">
+        {tabs.map(([l, h]) => <Link key={h} href={h} className={`rounded-full px-5 py-2 text-sm font-medium transition ${p === h ? 'bg-[color:var(--accent)] text-white' : 'text-[color:var(--muted)] hover:text-[color:var(--ink)]'}`}>{l}</Link>)}
       </nav>
       {cov && (
-        <div className={`rounded-md border px-4 py-2 text-xs ${cov.mode === 'alchemy' ? 'rule text-[color:var(--muted)]' : 'border-amber-400 bg-amber-50 text-amber-900'}`}>
+        <div className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs ${cov.mode === 'alchemy' ? 'w-fit bg-emerald-400/10 text-emerald-300' : 'bg-amber-400/10 text-amber-300'}`}>
+          <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${cov.mode === 'alchemy' ? 'bg-emerald-400' : 'bg-amber-400'}`} /><span>
           {cov.mode === 'alchemy'
             ? <>History: complete ERC-20 record via {cov.provider}, through block {cov.to.toLocaleString()}.</>
             : <><b>Partial history.</b> Without a full-history provider we scan only tokens this wallet holds now ({Array.isArray(cov.scope) ? cov.scope.length : 0}), from block {cov.from.toLocaleString()} to {cov.to.toLocaleString()} ({cov.provider}). Earlier or fully-sold positions show up as <Badge k="unmatched" /> or untracked balance, never as zero cost.</>}
-        </div>
+        </span></div>
       )}
       {children}
     </div>
@@ -40,5 +45,13 @@ export function WalletShell({ address, data, method, setMethod, children }: { ad
 }
 
 export function Loading({ address }: { address: string }) {
-  return <div className="card space-y-2 text-sm text-[color:var(--muted)]"><div>Reconstructing {short(address)} from on-chain transfers…</div><div className="text-xs">First load scans the chain and prices each acquisition; later loads are cached and append-only.</div></div>
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">{[0, 1, 2, 3].map(i => <div key={i} className="h-28 animate-pulse rounded-3xl bg-[color:var(--panel)]" />)}</div>
+      <div className="flex items-center gap-3 rounded-[2rem] bg-[color:var(--panel)] p-6 text-sm text-[color:var(--muted)]">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[color:var(--accent)] border-t-transparent" />
+        Reading {short(address)} from Base. First look takes about 10 seconds.
+      </div>
+    </div>
+  )
 }
