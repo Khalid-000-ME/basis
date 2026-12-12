@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { Badge, short } from './ui'
+import DownloadPdf from './DownloadPdf'
 
 export function WalletShell({ address, data, method, setMethod, children }: { address: string; data: any; method?: string; setMethod?: (m: any) => void; children: ReactNode }) {
   const p = usePathname()
@@ -16,7 +17,8 @@ export function WalletShell({ address, data, method, setMethod, children }: { ad
           <h1 className="num text-xl font-semibold sm:text-2xl"><a className="hover:underline" target="_blank" href={`https://basescan.org/address/${address}`}>{address}</a></h1>
         </div>
         {setMethod && (
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            {data && <DownloadPdf address={address} method={method} />}
             <span className="text-[color:var(--muted)]" title="Which lots a sale consumes first. Jurisdictions differ; you choose.">Lot method</span>
             {['FIFO', 'LIFO', 'HIFO'].map(m => <button key={m} onClick={() => setMethod(m)} className={m === method ? 'btn py-1.5' : 'btn-ghost'}>{m}</button>)}
           </div>
