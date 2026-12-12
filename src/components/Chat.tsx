@@ -1,0 +1,152 @@
+'use client'
+import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
+import Markdown from './Markdown'
+import { Badge, usd, signed, tone, num } from './ui'
+
+type Step = { id: string; name: string; args: any; ok?: boolean; result?: any; error?: string }
+type Turn = { role: 'user' | 'assistant'; content: string; steps?: Step[]; model?: string; error?: string; pending?: boolean }
+
+const KEY = 'basis:chat'
+const LABEL: Record<string, string> = {
+  get_statement: 'Reading the wallet’s statement from Base',
+  get_lots: 'Reconstructing tax lots',
+  get_realised: 'Matching disposals to lots',
+  list_corporate_actions: 'Checking corporate actions',
+}
+
+const SUGGESTIONS = [
+  { label: 'Show my statement', text: 'Show my statement for 0xf530937350f022af56141a28d140b1824dafa275' },
+  { label: 'Why is my SanDisk share count 81?', text: 'Wallet 0xf530937350f022af56141a28d140b1824dafa275 — why does it say 81 SanDisk shares when I bought about 10, and did I actually make money?' },
+  { label: 'Realised gains, FIFO vs HIFO', text: 'For 0x1520bd6b94477d69a365e15c6a9254831588059e, what are my realised gains for 2026 under FIFO, and how would HIFO differ?' },
+  { label: 'Which stocks had a split?', text: 'Which tokenized stocks on Base have had a split or other corporate action?' },
+]
+
+/** All cost overrides the user entered on Lots pages, so the agent's numbers match theirs. */
+function allOverrides() {
+  const out: Record<string, unknown> = {}
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i)!
+    if (k.startsWith('basis:overrides:')) { try { out[k.slice(16)] = JSON.parse(localStorage.getItem(k)!) } catch {} }
+  }
+  return out
+}
+
+function StatementCard({ r }: { r: any }) {
+  if (!r?.positions) return null
+  return (
+    <div className="mt-2 overflow-hidden rounded-md border rule bg-white">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b rule px-3 py-2 text-xs">
+        <span className="num text-[color:var(--muted)]">{r.address.slice(0, 8)}…{r.address.slice(-6)} · {r.method} · history {r.history}</span>
+        <Link href={r.links.holdings} className="font-medium underline">Open full statement →</Link>
+      </div>
+      <div className="grid grid-cols-3 gap-2 px-3 py-3 text-center">
+        <div><div className="eyebrow">Value</div><div className="num font-semibold">{usd(r.totals.valueUsd)}</div></div>
+        <div><div className="eyebrow">Unrealised</div><div className={`num font-semibold ${tone(r.totals.unrealisedUsd)}`}>{signed(r.totals.unrealisedUsd)}</div></div>
+        <div><div className="eyebrow">Realised</div><div className={`num font-semibold ${tone(r.totals.realisedUsd)}`}>{signed(r.totals.realisedUsd)}</div></div>
+      </div>
+      {r.positions.length > 0 && (
+        <table className="w-full border-t rule text-xs">
+          <tbody>{r.positions.slice(0, 6).map((p: any) => (
+            <tr key={p.symbol} className="border-b rule last:border-0">
+              <td className="px-3 py-1.5 font-semibold">{p.symbol}</td>
+              <td className="num px-2 py-1.5 text-right">{num(p.shares, 2)} sh</td>
+              <td className="num px-2 py-1.5 text-right">{p.valueUsd == null ? 'no price' : usd(p.valueUsd)}</td>
+              <td className={`num px-2 py-1.5 text-right ${tone(p.unrealisedUsd)}`}>{signed(p.unrealisedUsd)}</td>
+              <td className="px-3 py-1.5 text-right space-x-1">
+                <Badge k={p.priceSource} />
+                {p.corporateActions?.map((a: any, i: number) => <Badge key={i} k={a.kind} />)}
+                {p.lotsWithAssumedCost > 0 && <Badge k="assumed" />}
+              </td>
+            </tr>
+          ))}</tbody>
+        </table>
+      )}
+    </div>
+  )
+}
+
+function Steps({ steps }: { steps: Step[] }) {
+  return (
+    <div className="mb-2 space-y-1">
+      {steps.map(s => (
+        <div key={s.id} className="flex items-center gap-2 text-xs text-[color:var(--muted)]">
+          <span className={`inline-block h-1.5 w-1.5 rounded-full ${s.ok === undefined ? 'animate-pulse bg-amber-500' : s.ok ? 'bg-[color:var(--accent)]' : 'bg-[color:var(--bad)]'}`} />
+          <span>{LABEL[s.name] ?? s.name}{s.args?.address ? ` · ${String(s.args.address).slice(0, 10)}…` : ''}{s.args?.symbol ? ` · ${s.args.symbol}` : ''}{s.args?.method ? ` · ${s.args.method}` : ''}{s.args?.year ? ` · ${s.args.year}` : ''}</span>
+          {s.ok === undefined && <span>(first look at a wallet can take ~10s)</span>}
+          {s.error && <span className="text-[color:var(--bad)]">— {s.error}</span>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default function Chat() {
+  const [turns, setTurns] = useState<Turn[]>([])
+  const [input, setInput] = useState('')
+  const [busy, setBusy] = useState(false)
+  const end = useRef<HTMLDivElement>(null)
+
+  useEffect(() => { try { setTurns(JSON.parse(localStorage.getItem(KEY) || '[]').filter((t: Turn) => !t.pending)) } catch {} }, [])
+  useEffect(() => { if (turns.length) localStorage.setItem(KEY, JSON.stringify(turns.slice(-30))) ; end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [turns])
+
+  async function send(text = input) {
+    const q = text.trim(); if (!q || busy) return
+    setInput(''); setBusy(true)
+    const history = [...turns.filter(t => !t.error).map(t => ({ role: t.role, content: t.content })), { role: 'user' as const, content: q }]
+    setTurns(t => [...t, { role: 'user', content: q }, { role: 'assistant', content: '', steps: [], pending: true }])
+    const patch = (f: (t: Turn) => Turn) => setTurns(ts => [...ts.slice(0, -1), f(ts[ts.length - 1])])
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history, overrides: allOverrides() }) })
+      if (!r.ok || !r.body) throw new Error((await r.json().catch(() => ({}))).error || `HTTP ${r.status}`)
+      const reader = r.body.getReader(), dec = new TextDecoder()
+      let buf = ''
+      for (;;) {
+        const { value, done } = await reader.read(); if (done) break
+        buf += dec.decode(value, { stream: true })
+        let i
+        while ((i = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line.trim()) continue
+          const e = JSON.parse(line)
+          if (e.type === 'tool_call') patch(t => ({ ...t, steps: [...(t.steps ?? []), { id: e.id, name: e.name, args: e.args }] }))
+          else if (e.type === 'tool_result') patch(t => ({ ...t, steps: t.steps!.map(s => s.id === e.id ? { ...s, ok: e.ok, result: e.result, error: e.error } : s) }))
+          else if (e.type === 'answer') patch(t => ({ ...t, content: e.content, model: e.model, pending: false }))
+          else if (e.type === 'error') patch(t => ({ ...t, error: e.error, pending: false }))
+        }
+      }
+    } catch (e: any) { patch(t => ({ ...t, error: e.message, pending: false })) }
+    finally { setBusy(false) }
+  }
+
+  return (
+    <div className="flex flex-col rounded-lg border rule bg-white/60">
+      <div className="min-h-[220px] space-y-5 p-5">
+        {!turns.length && (
+          <div className="space-y-3">
+            <p className="text-[color:var(--muted)]">Ask about any Base wallet in plain English. I read its on-chain history and answer from Basis’s ledger, so a stock split never shows up as profit.</p>
+            <div className="flex flex-wrap gap-2">{SUGGESTIONS.map(s => <button key={s.label} onClick={() => send(s.text)} className="btn-ghost text-left">{s.label}</button>)}</div>
+          </div>
+        )}
+        {turns.map((t, i) => t.role === 'user' ? (
+          <div key={i} className="flex justify-end"><div className="max-w-[85%] rounded-lg bg-[color:var(--ink)] px-4 py-2.5 text-white">{t.content}</div></div>
+        ) : (
+          <div key={i} className="max-w-full">
+            {!!t.steps?.length && <Steps steps={t.steps} />}
+            {t.steps?.filter(s => s.name === 'get_statement' && s.ok).map(s => <StatementCard key={s.id} r={s.result} />)}
+            {t.pending && !t.steps?.length && <div className="animate-pulse text-sm text-[color:var(--muted)]">Thinking…</div>}
+            {t.content && <div className="mt-2 text-[15px]"><Markdown>{t.content}</Markdown></div>}
+            {t.error && <p className="mt-2 text-sm text-[color:var(--bad)]">Something went wrong: {t.error}</p>}
+            {t.model && <div className="mt-1 font-mono text-[10px] text-[color:var(--muted)]">{t.model.replace('nvidia/', '')} · numbers from Basis tools, not the model</div>}
+          </div>
+        ))}
+        <div ref={end} />
+      </div>
+      <form onSubmit={e => { e.preventDefault(); send() }} className="flex gap-2 border-t rule p-3">
+        <input value={input} onChange={e => setInput(e.target.value)} disabled={busy} placeholder="e.g. What’s my statement for 0x…? What did I pay for my SanDisk?"
+          className="w-full rounded-md border rule bg-white px-4 py-3 outline-none focus:border-[color:var(--ink)]" />
+        <button className="btn px-5" disabled={busy || !input.trim()}>{busy ? '…' : 'Ask'}</button>
+        {turns.length > 0 && <button type="button" className="btn-ghost" disabled={busy} onClick={() => { setTurns([]); localStorage.removeItem(KEY) }}>Clear</button>}
+      </form>
+    </div>
+  )
+}
