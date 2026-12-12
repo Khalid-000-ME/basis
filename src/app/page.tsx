@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import AddressForm from '@/components/AddressForm'
+import Chat from '@/components/Chat'
 import { tokens, multipliers } from '@/lib/data/registry'
 import examples from '../../data/examples.json'
 
@@ -13,14 +14,20 @@ export default async function Home() {
   } catch {}
   return (
     <div className="space-y-12">
-      <section className="max-w-3xl space-y-5 pt-6">
-        <div className="eyebrow">The statement your self-custodied stocks don’t come with</div>
-        <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">What you paid, what it’s worth, what you realised, and what the company did underneath you.</h1>
-        <p className="text-lg text-[color:var(--muted)]">
-          B20 tokens handle splits and dividends by changing a multiplier, not your balance. Your token count never moves; your share count does.
-          Trackers that count shares report a split as a profit. Basis stores every lot in raw units, so it can’t.
-        </p>
-        <AddressForm examples={examples} />
+      <section className="space-y-5 pt-4">
+        <div className="max-w-3xl space-y-3">
+          <div className="eyebrow">The statement your self-custodied stocks don’t come with</div>
+          <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Ask for your statement.</h1>
+          <p className="text-lg text-[color:var(--muted)]">
+            What you paid, what it’s worth, what you realised, and what the company did underneath you. Nemotron does the talking;
+            Basis’s ledger does the maths, storing every lot in raw token units, so a split can’t show up as profit.
+          </p>
+        </div>
+        <Chat />
+        <details className="text-sm text-[color:var(--muted)]">
+          <summary className="cursor-pointer hover:text-[color:var(--ink)]">Or open a statement directly</summary>
+          <div className="mt-3"><AddressForm examples={examples} /></div>
+        </details>
       </section>
 
       {stats && (

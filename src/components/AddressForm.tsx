@@ -15,7 +15,7 @@ export default function AddressForm({ examples = [] }: { examples?: { label: str
     <div>
       <form onSubmit={e => { e.preventDefault(); go() }} className="flex gap-2">
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Paste a Base address, ENS or Basename"
-          className="num w-full rounded-md border rule bg-white px-4 py-3 text-base outline-none focus:border-[color:var(--ink)]" autoFocus />
+          className="num w-full rounded-md border rule bg-white px-4 py-3 text-base outline-none focus:border-[color:var(--ink)]" />
         <button className="btn px-6" disabled={!q.trim() || busy}>{busy ? '…' : 'Open statement'}</button>
       </form>
       {err && <p className="mt-2 text-sm text-[color:var(--bad)]">{err}</p>}
