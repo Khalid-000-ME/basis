@@ -1,0 +1,126 @@
+{
+ "scannedFrom": 49375000,
+ "scannedTo": 68829703,
+ "events": [
+  {
+   "token": "0xb20000000000000000000078ee7ce2fe4908108c",
+   "block": 52041960,
+   "tx": "0x7aef5d1292d0f78b1cdc05518301553fc7220e5a0022d98b822dc09ac925ddcd",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1000537939576369481",
+   "effectiveAt": 1790873267
+  },
+  {
+   "token": "0xb200000000000000000000347afba223d7b6b63c",
+   "block": 52991540,
+   "tx": "0x296ddc4320686aecf7c1a2c44f31dc0056cd99b6dbcacc4ac4d3151f9f969b17",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1000039988323338582",
+   "effectiveAt": 1792772427
+  },
+  {
+   "token": "0xb2000000000000000000008fc2a8c23cf5937b66",
+   "block": 53116034,
+   "tx": "0xf2a1b9ef2dcb909ce294a590c326decf6fdcbc1e08b069a11aae4b3ec0aafa3c",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1558821201905386994",
+   "effectiveAt": 1793021415
+  },
+  {
+   "token": "0xb200000000000000000000fd2f87532b90095211",
+   "block": 53245709,
+   "tx": "0x4ad32992750617fd585827467808665d2d17915759923c3cbd4111c6743f5766",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1000100681176479289",
+   "effectiveAt": 1793280765
+  },
+  {
+   "token": "0xb20000000000000000000017bb66e9301e913a99",
+   "block": 53559803,
+   "tx": "0x60ded8fc227ccc3e7e301ab20f398ed046bb117dc50c584d93b3d4261b11cf58",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1010571078868727418",
+   "effectiveAt": 1793902336
+  },
+  {
+   "token": "0xb200000000000000000000ec3c4c7395cc609813",
+   "block": 53926631,
+   "tx": "0x1b8f5f46a2d7728ae283f2019a56b399e19f7f66647ef455073c95bf2a061119",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1000001865048279598",
+   "effectiveAt": 1793975701
+  },
+  {
+   "token": "0xb2000000000000000000005ac674f707e357409c",
+   "block": 55661764,
+   "tx": "0x5026af113d8ac997ad30974e4f0510baac41d3e1aa0f54d43351e074424e0ad7",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1001960475625609247",
+   "effectiveAt": 1794322728
+  },
+  {
+   "token": "0xb200000000000000000000c2e324d24d7eecd1fb",
+   "block": 58271537,
+   "tx": "0x194cf3f65e657060df3425c76cf9b03c5cc19ca0c2afe647e4f882c18c50de40",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1000500389301980219",
+   "effectiveAt": 1794844683
+  },
+  {
+   "token": "0xb200000000000000000000f6b0417af5f52341fc",
+   "block": 58281439,
+   "tx": "0xc443c043144d945d32c02a1e2096380da27871cbed999e7700ff7ade9a790791",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1021642990925283286",
+   "effectiveAt": 1794846663
+  },
+  {
+   "token": "0xb200000000000000000000397293cb8cda9a10c5",
+   "block": 59674150,
+   "tx": "0x3f1dbf9658e3fc8f6d38d57793c7d864fe58647c9aae2fbf6c88eb25b67bdf65",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "8000000000000000000",
+   "effectiveAt": 1795150800
+  },
+  {
+   "token": "0xb200000000000000000000f215e4c890cfb7176b",
+   "block": 61758087,
+   "tx": "0x9fcc2c59446bd30178244913e0e3fb0a66b6c5f3fa3a6bd66c37efdaee55257b",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1001716356027849111",
+   "effectiveAt": 1795541993
+  },
+  {
+   "token": "0xb20000000000000000000018fe7ec7d6dfeeb528",
+   "block": 67341023,
+   "tx": "0x7431316996a854a9f38a890b62564edc7bcb57ea0855ad13df0143279a119cb3",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1009616788989132867",
+   "effectiveAt": 1796658580
+  },
+  {
+   "token": "0xb20000000000000000000090658e3f9b29e2f5c2",
+   "block": 67751166,
+   "tx": "0x26f1c4da81aec50ae9a48ea8860feb33116ed706c1ae2c1580a03ff3cd9ceac2",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1003239311880434782",
+   "effectiveAt": 1796740608
+  },
+  {
+   "token": "0xb200000000000000000000f1a0f91e34892e4718",
+   "block": 68645902,
+   "tx": "0x06cec3197a4fc78e8ff5d156f32f371524884a15a8e382555e5484505f3ea00c",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1000668575224091213",
+   "effectiveAt": 1796919556
+  },
+  {
+   "token": "0xb200000000000000000000ab99cfa739e253872b",
+   "block": 68657891,
+   "tx": "0x47e50ef3e0d1a2709dfce59219ac01df6386ad609f4637bb62b7741d74c329e9",
+   "multBeforeWad": "1000000000000000000",
+   "multAfterWad": "1001392837859283969",
+   "effectiveAt": 1796921953
+  }
+ ]
+}
