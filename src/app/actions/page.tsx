@@ -1,6 +1,8 @@
 import { listActions, refreshActions } from '@/lib/data/actions'
 import { Badge } from '@/components/ui'
 
+export const maxDuration = 60
+
 export const revalidate = 300
 
 const d = (ts: number) => new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })

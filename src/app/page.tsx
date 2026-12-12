@@ -6,6 +6,8 @@ import AddressForm from '@/components/AddressForm'
 import { tokens, multipliers } from '@/lib/data/registry'
 import examples from '../../data/examples.json'
 
+export const maxDuration = 60
+
 export const revalidate = 600
 
 export default async function Landing() {

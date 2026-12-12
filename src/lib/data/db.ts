@@ -5,7 +5,8 @@ import path from 'node:path'
 
 // Node's built-in SQLite: zero-setup, file-backed, append-only caches. (PRD names Postgres+Prisma;
 // the schema below is the same shape and ports 1:1 — chosen so the app runs with no database server.)
-const DIR = process.env.BASIS_DATA_DIR || path.join(process.cwd(), '.data')
+// Serverless hosts (Vercel) only allow writes under /tmp; the cache simply rebuilds there.
+const DIR = process.env.BASIS_DATA_DIR || (process.env.VERCEL ? '/tmp/basis' : path.join(process.cwd(), '.data'))
 fs.mkdirSync(DIR, { recursive: true })
 const g = globalThis as unknown as { __basisDb?: DatabaseSync }
 export const db = g.__basisDb ??= (() => {
