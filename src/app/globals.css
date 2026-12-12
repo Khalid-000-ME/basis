@@ -49,5 +49,5 @@ html { scroll-behavior: smooth; }
 /* ASCII 3D hero backdrop */
 .stage { position: absolute; inset: -3rem -50vw auto; height: 860px; overflow: hidden; pointer-events: none; z-index: 0; display: grid; place-items: center;
   mask-image: radial-gradient(55% 60% at 50% 45%, #000 35%, transparent 90%); }
-.ascii { margin: 0; font-family: var(--font-mono), monospace; font-size: 13px; line-height: 15px; color: #3f74ff; opacity: .3; white-space: pre; user-select: none; }
+.ascii { margin: 0; font-family: var(--font-mono), monospace; font-size: 13px; line-height: 15px; color: #3f74ff; opacity: .32; transform: translateX(-9vw); white-space: pre; user-select: none; }
 @media (max-width: 640px) { .ascii { font-size: 7px; line-height: 8px; } }
