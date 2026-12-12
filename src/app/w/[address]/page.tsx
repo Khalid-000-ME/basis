@@ -21,7 +21,7 @@ export default function Holdings({ params }: { params: Promise<{ address: string
 
   return (
     <WalletShell address={address} data={d} method={s.method} setMethod={s.setMethod}>
-      <section className="grid grid-cols-2 gap-6 border-b rule pb-6 sm:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Stat label="Value (priced positions)" value={usd(total)} sub={`${priced.length} of ${pos.length} positions have a price`} />
         <Stat label="Unrealised" value={<span className={tone(unreal)}>{signed(unreal)}</span>} sub="on lots with a known cost" />
         <Stat label="Realised" value={<span className={tone(realised)}>{signed(realised)}</span>} sub={<Link className="underline" href={`/w/${address}/tax`}>{s.method} · see disposals</Link>} />
@@ -31,7 +31,7 @@ export default function Holdings({ params }: { params: Promise<{ address: string
       {!pos.length && <p className="card text-[color:var(--muted)]">This wallet holds no tokenized stocks{d.disposals.length ? ', but it did in the past. See Realised & tax.' : '.'}</p>}
 
       {pos.length > 0 && (
-        <div className="card overflow-x-auto p-0">
+        <div className="overflow-x-auto rounded-[2rem] bg-[color:var(--panel)] p-2">
           <table className="w-full min-w-[880px]">
             <thead><tr>
               <th className="th">Position</th><th className="th text-right">Shares</th><th className="th text-right">Value</th><th className="th">Price</th>
@@ -39,7 +39,7 @@ export default function Holdings({ params }: { params: Promise<{ address: string
             </tr></thead>
             <tbody>{pos.map(p => (
               <tr key={p.token}>
-                <td className="td"><div className="flex items-center gap-2">{p.icon && <img src={p.icon} alt="" className="h-5 w-5 rounded-full" />}<b>{p.symbol}</b></div><div className="text-xs text-[color:var(--muted)]">{p.name}</div></td>
+                <td className="td"><div className="flex items-center gap-2">{p.icon && <img src={p.icon} alt="" className="h-9 w-9 rounded-full bg-white" />}<div><b className="font-semibold">{p.symbol}</b><div className="text-xs text-[color:var(--muted)]">{p.name}</div></div></div></td>
                 <td className="td num text-right">{num(p.shares)}<div className="text-[11px] text-[color:var(--muted)]">{rawFmt(p.raw)} raw{p.hasAction ? ` × ${num(p.multiplier, 6)}` : ''}</div></td>
                 <td className="td num text-right">{p.value == null ? <span className="text-[color:var(--muted)]">withheld</span> : usd(p.value)}</td>
                 <td className="td"><Badge k={p.price.state} title={p.price.note} />{p.price.usdPerRaw != null && <div className="num mt-1 text-[11px] text-[color:var(--muted)]">{usd(p.price.usdPerRaw)}/token{p.hasAction ? ` · ${usd(p.price.usdPerRaw / p.multiplier)}/share` : ''}</div>}</td>
@@ -60,16 +60,17 @@ export default function Holdings({ params }: { params: Promise<{ address: string
       {pos.filter(p => p.naive && p.costUsd && Math.abs(p.multiplier - 1) > 0.01).map(p => {
         const naiveGain = p.naive.value * (Number(p.costedRaw) / Number(p.raw || 1)) - p.costUsd
         return (
-          <div key={p.token} className="grid gap-4 rounded-md border border-[color:var(--ink)] bg-[color:var(--panel)] p-5 sm:grid-cols-2">
-            <div>
+          <div key={p.token} className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-[2rem] bg-red-400/10 p-6">
               <div className="eyebrow">What a share-counting tracker shows for {p.symbol}</div>
               <div className={`num mt-1 text-3xl font-semibold text-[color:var(--bad)]`}>{signed(naiveGain)}</div>
               <div className="num text-xs text-[color:var(--muted)]">{num(p.shares)} shares × {usd(p.price.usdPerRaw)} per-token price</div>
             </div>
-            <div>
-              <div className="eyebrow">What actually happened</div>
-              <div className={`num mt-1 text-3xl font-semibold ${tone(p.unrealisedUsd)}`}>{signed(p.unrealisedUsd)}</div>
-              <div className="text-xs text-[color:var(--muted)]">Raw balance unchanged by the multiplier ×{num(p.multiplier, 6)}. The corporate action is not profit.</div>
+            <div className="relative overflow-hidden rounded-[2rem] bg-[color:var(--accent)] p-6 text-white">
+              <div className="pointer-events-none absolute -bottom-20 -right-12 h-52 w-52 rounded-full border-[30px] border-white/10" />
+              <div className="eyebrow !text-white/70">What actually happened</div>
+              <div className="num mt-1 text-3xl font-medium">{signed(p.unrealisedUsd)}</div>
+              <div className="text-xs text-white/75">Raw balance unchanged by the multiplier ×{num(p.multiplier, 6)}. The corporate action is not profit.</div>
             </div>
           </div>
         )

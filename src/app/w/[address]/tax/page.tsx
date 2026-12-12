@@ -40,12 +40,12 @@ export default function Tax({ params }: { params: Promise<{ address: string }> }
   return (
     <WalletShell address={address} data={d} method={s.method} setMethod={s.setMethod}>
       <div className="flex flex-wrap items-center gap-3">
-        <select value={year} onChange={e => setYear(e.target.value)} className="btn-ghost"><option value="all">All years</option>{years.map(y => <option key={y} value={y}>{y}</option>)}</select>
+        <select value={year} onChange={e => setYear(e.target.value)} className="btn-ghost appearance-none py-2 pr-8"><option value="all">All years</option>{years.map(y => <option key={y} value={y}>{y}</option>)}</select>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showMoves} onChange={e => setShowMoves(e.target.checked)} /> show transfers out (not sales)</label>
         <button onClick={exportCsv} className="btn ml-auto" disabled={!rows.length}>Export CSV</button>
       </div>
 
-      <section className="grid grid-cols-2 gap-6 border-b rule pb-6 sm:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Stat label="Proceeds" value={usd(sum('proceedsUsd'))} />
         <Stat label="Cost basis" value={usd(sum('costUsd'))} />
         <Stat label="Realised gain" value={<span className={tone(sum('gainUsd'))}>{signed(sum('gainUsd'))}</span>} sub={`${d.method} · ${taxable.length} disposal line(s)`} />
@@ -53,7 +53,7 @@ export default function Tax({ params }: { params: Promise<{ address: string }> }
       </section>
 
       {!rows.length ? <p className="card text-[color:var(--muted)]">No disposals {year === 'all' ? '' : `in ${year}`} in the indexed history.</p> : (
-        <div className="card overflow-x-auto p-0">
+        <div className="overflow-x-auto rounded-[2rem] bg-[color:var(--panel)] p-2">
           <table className="w-full min-w-[960px]">
             <thead><tr>
               <th className="th">Disposed</th><th className="th">Asset</th><th className="th">Acquired</th><th className="th text-right">Shares</th>
@@ -63,7 +63,7 @@ export default function Tax({ params }: { params: Promise<{ address: string }> }
               const l: any = x.lotId ? lotsById.get(x.lotId) : null
               const m = d.tokens[x.token]?.multiplier ?? 1
               return (
-                <tr key={x.id} className={x.basisConfidence === 'unmatched' ? 'bg-red-50/60' : x.basisConfidence === 'assumed' ? 'bg-amber-50/70' : !x.taxable ? 'text-[color:var(--muted)]' : ''}>
+                <tr key={x.id} className={x.basisConfidence === 'unmatched' ? 'bg-red-400/[.06]' : x.basisConfidence === 'assumed' ? 'bg-amber-400/[.06]' : !x.taxable ? 'text-[color:var(--muted)]' : ''}>
                   <td className="td num">{date(x.disposedAt)}<div className="text-[11px]"><a className="underline text-[color:var(--muted)]" target="_blank" href={`https://basescan.org/tx/${x.txHash}`}>{short(x.txHash)}</a></div></td>
                   <td className="td font-semibold">{d.tokens[x.token]?.symbol}</td>
                   <td className="td num">{l ? date(l.acquiredAt) : <Badge k="unmatched" />}</td>

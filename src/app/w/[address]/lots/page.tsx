@@ -11,7 +11,7 @@ function OverrideCell({ lot, value, onSet }: { lot: any; value?: number; onSet: 
   return (
     <form className="flex items-center gap-1" onSubmit={e => { e.preventDefault(); const n = Number(v); if (v.trim() && Number.isFinite(n) && n >= 0) onSet(n) }}>
       <span className="text-xs">$</span>
-      <input value={v} onChange={e => setV(e.target.value)} inputMode="decimal" placeholder="actual cost" className="num w-24 rounded border rule bg-[color:var(--panel)] px-2 py-1 text-sm" />
+      <input value={v} onChange={e => setV(e.target.value)} inputMode="decimal" placeholder="actual cost" className="num w-28 rounded-full bg-[#0f1013] px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[color:var(--accent)]" />
       <button className="btn-ghost py-1 text-xs">Save</button>
       {value != null && <button type="button" className="text-xs underline" onClick={() => { setV(''); onSet(null) }}>clear</button>}
     </form>
@@ -33,7 +33,7 @@ export default function Lots({ params }: { params: Promise<{ address: string }> 
       </p>
       {!lots.length && <p className="card text-[color:var(--muted)]">No acquisitions found in the indexed history.</p>}
       {lots.length > 0 && (
-        <div className="card overflow-x-auto p-0">
+        <div className="overflow-x-auto rounded-[2rem] bg-[color:var(--panel)] p-2">
           <table className="w-full min-w-[1050px]">
             <thead><tr>
               <th className="th">Acquired</th><th className="th">Token</th><th className="th text-right">Raw amount</th><th className="th text-right">Shares then → now</th>
@@ -45,7 +45,7 @@ export default function Lots({ params }: { params: Promise<{ address: string }> 
               const changed = Math.abs(l.multAtAcq - tm.multiplier) > 1e-12
               const unknown = l.confidence === 'assumed'
               return (
-                <tr key={l.id} className={unknown ? 'bg-amber-50/70' : l.confidence === 'user' ? 'bg-violet-50/50' : ''}>
+                <tr key={l.id} className={unknown ? 'bg-amber-400/[.06]' : l.confidence === 'user' ? 'bg-sky-400/[.06]' : ''}>
                   <td className="td num">{date(l.acquiredAt)}<div className="text-[11px]"><a className="underline text-[color:var(--muted)]" target="_blank" href={`https://basescan.org/tx/${l.txHash}`}>{short(l.txHash)}</a></div></td>
                   <td className="td font-semibold">{tm.symbol}</td>
                   <td className="td num text-right">{rawFmt(l.rawAmount)}</td>
