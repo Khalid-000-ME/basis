@@ -36,12 +36,12 @@ function allOverrides() {
 function StatementCard({ r }: { r: any }) {
   if (!r?.positions) return null
   return (
-    <div className="mt-2 overflow-hidden rounded-md border rule bg-[color:var(--panel)]">
+    <div className="mt-3 overflow-hidden rounded-3xl border rule bg-[#0f1013]">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b rule px-3 py-2 text-xs">
         <span className="num text-[color:var(--muted)]">{r.address.slice(0, 8)}…{r.address.slice(-6)} · {r.method} · history {r.history}</span>
         <span className="flex items-center gap-3">
           <DownloadPdf address={r.address} method={r.method} className="btn-ghost py-1 text-xs" />
-          <Link href={r.links.holdings} className="font-medium underline">Open full statement →</Link>
+          <Link href={r.links.holdings} className="rounded-full bg-[color:var(--accent)] px-3 py-1 font-semibold text-white">Open statement →</Link>
         </span>
       </div>
       <div className="grid grid-cols-3 gap-2 px-3 py-3 text-center">
@@ -123,32 +123,32 @@ export default function Chat() {
   }
 
   return (
-    <div className="flex flex-col rounded-lg border rule bg-[color:var(--panel)]">
-      <div className="min-h-[220px] space-y-5 p-5">
+    <div className="flex flex-col rounded-[2rem] bg-[color:var(--panel)]">
+      <div className="min-h-[260px] space-y-6 p-6">
         {!turns.length && (
           <div className="space-y-3">
             <p className="text-[color:var(--muted)]">Ask about any Base wallet in plain English. I read its on-chain history and answer from Basis’s ledger, so a stock split never shows up as profit.</p>
-            <div className="flex flex-wrap gap-2">{SUGGESTIONS.map(s => <button key={s.label} onClick={() => send(s.text)} className="btn-ghost text-left">{s.label}</button>)}</div>
+            <div className="flex flex-wrap gap-2">{SUGGESTIONS.map(s => <button key={s.label} onClick={() => send(s.text)} className="rounded-full bg-[#26272c] px-4 py-2 text-left text-sm transition hover:bg-[#2f3036]">{s.label}</button>)}</div>
           </div>
         )}
         {turns.map((t, i) => t.role === 'user' ? (
-          <div key={i} className="flex justify-end"><div className="max-w-[85%] rounded-lg bg-[color:var(--accent)] px-4 py-2.5 text-white">{t.content}</div></div>
+          <div key={i} className="flex justify-end"><div className="max-w-[85%] rounded-3xl rounded-br-md bg-[color:var(--accent)] px-5 py-3 text-white">{t.content}</div></div>
         ) : (
-          <div key={i} className="max-w-full">
+          <div key={i} className="flex max-w-full gap-3"><span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#26272c]"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2f6bff" /><rect x="6" y="14" width="12" height="2.4" rx="1.2" fill="#fff" /></svg></span><div className="min-w-0 flex-1">
             {!!t.steps?.length && <Steps steps={t.steps} />}
             {t.steps?.filter(s => s.name === 'get_statement' && s.ok).map(s => <StatementCard key={s.id} r={s.result} />)}
             {t.pending && !t.steps?.length && <div className="animate-pulse text-sm text-[color:var(--muted)]">Thinking…</div>}
             {t.content && <div className="mt-2 text-[15px]"><Markdown>{t.content}</Markdown></div>}
             {t.error && <p className="mt-2 text-sm text-[color:var(--bad)]">Something went wrong: {t.error}</p>}
             {t.model && <div className="mt-1 font-mono text-[10px] text-[color:var(--muted)]">{t.model.replace('nvidia/', '')} · numbers from Basis tools, not the model</div>}
-          </div>
+          </div></div>
         ))}
         <div ref={end} />
       </div>
-      <form onSubmit={e => { e.preventDefault(); send() }} className="flex gap-2 border-t rule p-3">
+      <form onSubmit={e => { e.preventDefault(); send() }} className="m-3 flex items-center gap-2 rounded-full bg-[#0f1013] p-1.5 pl-5">
         <input value={input} onChange={e => setInput(e.target.value)} disabled={busy} placeholder="e.g. What’s my statement for 0x…? What did I pay for my SanDisk?"
-          className="w-full rounded-md border rule bg-[color:var(--panel)] px-4 py-3 outline-none focus:border-[color:var(--ink)]" />
-        <button className="btn px-5" disabled={busy || !input.trim()}>{busy ? '…' : 'Ask'}</button>
+          className="w-full bg-transparent py-2 outline-none placeholder:text-[color:var(--muted)]" />
+        <button className="btn px-6 py-2.5" disabled={busy || !input.trim()}>{busy ? '…' : 'Ask'}</button>
         {turns.length > 0 && <button type="button" className="btn-ghost" disabled={busy} onClick={() => { setTurns([]); localStorage.removeItem(KEY) }}>Clear</button>}
       </form>
     </div>

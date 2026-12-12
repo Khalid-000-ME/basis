@@ -13,8 +13,8 @@ export default async function Actions() {
   return (
     <div className="space-y-10">
       <header className="max-w-3xl space-y-3">
-        <div className="eyebrow">Public record · every token · no wallet needed</div>
-        <h1 className="text-4xl font-bold tracking-tight">Corporate actions on Base</h1>
+        <span className="pill">Public record · no wallet needed</span>
+        <h1 className="text-5xl">Corporate actions <span className="serif text-[1.1em]">on Base</span></h1>
         <p className="text-lg text-[color:var(--muted)]">
           {totals.tokens} tokenized stocks. <b className="text-[color:var(--ink)]">{totals.withAction} have had a corporate action</b>, read live from each token’s
           on-chain <code>uiMultiplier()</code>. In every case the holder’s token count stayed the same and only the number of shares each token represents changed.
@@ -23,9 +23,9 @@ export default async function Actions() {
 
       <section className="space-y-4">
         {dated.map(a => (
-          <article key={a.token + a.block} id={a.symbol} className="card grid gap-4 sm:grid-cols-[180px_1fr]">
+          <article key={a.token + a.block} id={a.symbol} className="card lift grid gap-4 border-0 sm:grid-cols-[200px_1fr]">
             <div className="space-y-2">
-              <div className="flex items-center gap-2">{a.icon && <img src={a.icon} alt="" className="h-6 w-6 rounded-full" />}<span className="text-lg font-semibold">{a.symbol}</span></div>
+              <div className="flex items-center gap-2">{a.icon && <img src={a.icon} alt="" className="h-10 w-10 rounded-full bg-white" />}<span className="text-lg font-semibold">{a.symbol}</span></div>
               <div className="text-sm text-[color:var(--muted)]">{a.name}</div>
               <div className="num text-sm">{a.effectiveAt ? d(a.effectiveAt) : '—'}</div>
               <Badge k={a.kind} />

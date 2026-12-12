@@ -9,7 +9,7 @@ export default function Ask() {
     <section className="space-y-5 pt-4">
       <div className="max-w-3xl space-y-3">
         <span className="pill">Nemotron on NVIDIA NIM</span>
-        <h1 className="text-4xl font-medium leading-tight tracking-tight sm:text-5xl">Ask for your statement.</h1>
+        <h1 className="text-5xl leading-tight">Ask for your <span className="serif text-[1.1em]">statement.</span></h1>
         <p className="text-lg text-[color:var(--muted)]">
           Paste a Base address or ENS name.
         </p>
