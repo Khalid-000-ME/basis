@@ -8,7 +8,6 @@ import DownloadPdf from './DownloadPdf'
 type Step = { id: string; name: string; args: any; ok?: boolean; result?: any; error?: string }
 type Turn = { role: 'user' | 'assistant'; content: string; steps?: Step[]; model?: string; error?: string; pending?: boolean }
 
-const KEY = 'basis:chat'
 const LABEL: Record<string, string> = {
   get_statement: 'Reading the wallet’s statement from Base',
   get_lots: 'Reconstructing tax lots',
@@ -85,14 +84,14 @@ function Steps({ steps }: { steps: Step[] }) {
   )
 }
 
-export default function Chat() {
-  const [turns, setTurns] = useState<Turn[]>([])
-  const [input, setInput] = useState('')
-  const [busy, setBusy] = useState(false)
-  const end = useRef<HTMLDivElement>(null)
+export type { Turn }
 
-  useEffect(() => { try { setTurns(JSON.parse(localStorage.getItem(KEY) || '[]').filter((t: Turn) => !t.pending)) } catch {} }, [])
-  useEffect(() => { if (turns.length) localStorage.setItem(KEY, JSON.stringify(turns.slice(-30))) ; end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [turns])
+export default function Chat({ turns, setTurns, busy, setBusy }: {
+  turns: Turn[]; setTurns: (f: (t: Turn[]) => Turn[]) => void; busy: boolean; setBusy: (b: boolean) => void
+}) {
+  const [input, setInput] = useState('')
+  const end = useRef<HTMLDivElement>(null)
+  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [turns])
 
   async function send(text = input) {
     const q = text.trim(); if (!q || busy) return
@@ -123,12 +122,14 @@ export default function Chat() {
   }
 
   return (
-    <div className="flex flex-col rounded-[2rem] bg-[color:var(--panel)]">
-      <div className="min-h-[260px] space-y-6 p-6">
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
         {!turns.length && (
-          <div className="space-y-3">
-            <p className="text-[color:var(--muted)]">Ask about any Base wallet in plain English. I read its on-chain history and answer from Basis’s ledger, so a stock split never shows up as profit.</p>
-            <div className="flex flex-wrap gap-2">{SUGGESTIONS.map(s => <button key={s.label} onClick={() => send(s.text)} className="rounded-full bg-[#26272c] px-4 py-2 text-left text-sm transition hover:bg-[#2f3036]">{s.label}</button>)}</div>
+          <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center space-y-5 text-center">
+            <svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2f6bff" /><rect x="6" y="14" width="12" height="2.4" rx="1.2" fill="#fff" /></svg>
+            <h2 className="text-3xl">What do you want to <span className="serif text-[1.1em]">know?</span></h2>
+            <p className="text-sm text-[color:var(--muted)]">Paste a Base address or ENS name. Numbers come from on-chain data, not the model.</p>
+            <div className="flex flex-wrap justify-center gap-2">{SUGGESTIONS.map(s => <button key={s.label} onClick={() => send(s.text)} className="rounded-full bg-[#26272c] px-4 py-2 text-left text-sm transition hover:bg-[#2f3036]">{s.label}</button>)}</div>
           </div>
         )}
         {turns.map((t, i) => t.role === 'user' ? (
@@ -149,7 +150,6 @@ export default function Chat() {
         <input value={input} onChange={e => setInput(e.target.value)} disabled={busy} placeholder="e.g. What’s my statement for 0x…? What did I pay for my SanDisk?"
           className="w-full bg-transparent py-2 outline-none placeholder:text-[color:var(--muted)]" />
         <button className="btn px-6 py-2.5" disabled={busy || !input.trim()}>{busy ? '…' : 'Ask'}</button>
-        {turns.length > 0 && <button type="button" className="btn-ghost" disabled={busy} onClick={() => { setTurns([]); localStorage.removeItem(KEY) }}>Clear</button>}
       </form>
     </div>
   )
