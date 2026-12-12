@@ -1,7 +1,3 @@
-import { Fraunces } from 'next/font/google'
-
-const logoFont = Fraunces({ subsets: ['latin'], style: 'italic', axes: ['SOFT', 'WONK'], display: 'swap' })
-
 export function Mark({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
@@ -11,10 +7,5 @@ export function Mark({ size = 22 }: { size?: number }) {
   )
 }
 export default function Logo() {
-  return (
-    <span className="flex items-center gap-2">
-      <Mark />
-      <span className={`${logoFont.className} text-[22px] leading-none tracking-[-0.02em]`} style={{ fontWeight: 600, fontVariationSettings: '"SOFT" 100, "WONK" 1' }}>basis</span>
-    </span>
-  )
+  return <span className="flex items-center gap-2"><Mark /><span className="text-[19px] font-semibold tracking-[-0.04em]">basis</span></span>
 }
