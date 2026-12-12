@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { Manrope, Syne } from 'next/font/google'
+import { Manrope, Plus_Jakarta_Sans } from 'next/font/google'
 import Link from 'next/link'
 import Providers from '@/components/Providers'
 import './globals.css'
 
 const sans = Manrope({ variable: '--font-sans', subsets: ['latin'] })
-const display = Syne({ variable: '--font-display', subsets: ['latin'], weight: ['600', '700', '800'] })
+const display = Plus_Jakarta_Sans({ variable: '--font-display', subsets: ['latin'], weight: ['600', '700', '800'] })
 
 
 export const metadata: Metadata = {

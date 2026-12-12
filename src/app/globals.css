@@ -2,7 +2,7 @@
 :root { color-scheme: dark; --paper: #0b0b0d; --panel: #18191d; --ink: #eef1f8; --rule: rgba(255,255,255,.07); --muted: #8a90a0; --accent: #2f6bff; --good: #4ade80; --warn: #fbbf24; --bad: #f87171; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-sans), system-ui, sans-serif; letter-spacing: -0.005em; }
 .num { font-variant-numeric: tabular-nums; }
-.font-display, h1, h2 { font-family: var(--font-display), var(--font-sans), sans-serif; letter-spacing: -0.02em; }
+.font-display, h1, h2 { font-family: var(--font-display), var(--font-sans), sans-serif; letter-spacing: -0.035em; }
 @layer components {
   .rule { @apply border-[color:var(--rule)]; }
   .card { @apply rounded-3xl border border-[color:var(--rule)] bg-[color:var(--panel)] p-6; }
