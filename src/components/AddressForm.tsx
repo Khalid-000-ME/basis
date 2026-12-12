@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { getRecent, removeRecent, type Recent } from './recent'
 import { short, usd } from './ui'
 
-export default function AddressForm({ autoFocus = false, sample }: { autoFocus?: boolean; sample?: string }) {
+export default function AddressForm({ autoFocus = false }: { autoFocus?: boolean }) {
   const r = useRouter()
   const [q, setQ] = useState(''), [err, setErr] = useState<string | null>(null), [busy, setBusy] = useState(false)
   const [recent, setRecent] = useState<Recent[]>([])
@@ -37,7 +37,7 @@ export default function AddressForm({ autoFocus = false, sample }: { autoFocus?:
               <button aria-label={`Forget ${x.address}`} onClick={() => { removeRecent(x.address); setRecent(getRecent()) }} className="px-2 py-1 text-xs text-[color:var(--muted)] hover:text-[color:var(--bad)]">×</button>
             </span>
           ))}
-        </> : sample ? <span>No wallet handy? <Link href={`/w/${sample}`} className="text-[color:var(--accent)] hover:underline">View a sample statement</Link></span> : null}
+        </> : null}
       </div>
     </div>
   )

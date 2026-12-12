@@ -25,7 +25,7 @@ export default async function Landing() {
           <span className="pill !bg-[color:var(--panel)]">Statements for tokenized stocks on Base</span>
           <h1 className="mt-6 text-5xl leading-[1.02] sm:text-[4.2rem]">The statement your on-chain stocks <span className="serif text-[1.08em] text-[color:var(--accent)]">never came with.</span></h1>
           <p className="mt-6 max-w-md text-lg text-[color:var(--muted)]">Paste a wallet. Get a brokerage-style statement: holdings, cost basis, P&amp;L, splits and tax lots. Correct even after a stock split.</p>
-          <div id="start" className="mt-8 max-w-xl scroll-mt-24"><AddressForm sample={DEMO} /></div>
+          <div id="start" className="mt-8 max-w-xl scroll-mt-24"><AddressForm /></div>
           <p className="mt-4 text-sm text-[color:var(--muted)]">Prefer to ask? <Link href="/ask" className="font-medium text-[color:var(--accent)] hover:underline">Chat with the Basis agent →</Link></p>
           <div className="num mt-6 text-xs text-[color:var(--muted)]">Covers all {stats.tokens} stocks · free · no sign-up · PDF and CSV</div>
         </div>
