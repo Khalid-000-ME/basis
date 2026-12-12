@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/" aria-label="Basis home"><Logo /></Link>
               <Link href="/#how" className="hidden text-sm text-[color:var(--muted)] hover:text-[color:var(--ink)] sm:block">How it works</Link>
               <Link href="/actions" className="text-sm text-[color:var(--muted)] hover:text-[color:var(--ink)]">Corporate actions</Link>
-              <Link href="/ask" className="btn press ml-auto whitespace-nowrap"><span className="sm:hidden">Ask</span><span className="hidden sm:inline">Ask for your statement</span></Link>
+              <Link href="/ask" className="btn press ml-auto whitespace-nowrap"><span className="sm:hidden">Ask</span><span className="hidden sm:inline">Get your statement</span></Link>
                           </nav>
           </header>
           <main className="mx-auto max-w-6xl px-5 py-8">{children}</main>
