@@ -5,7 +5,6 @@ import examples from '../../data/examples.json'
 
 export const revalidate = 600
 const DEMO = examples[0].address
-const A = 'border-amber-400/30 bg-amber-400/10 text-amber-300'
 
 export default async function Landing() {
   let stats = { tokens: 498, withAction: 18, withFeed: 13 }
@@ -68,73 +67,57 @@ export default async function Landing() {
         </div>
       </section>
 
-      {/* Bento */}
-      <section id="how" className="scroll-mt-20 py-28">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-4xl font-semibold sm:text-5xl">How it stays <span className="serif text-[1.1em]">honest</span></h2>
-          <p className="text-sm text-[color:var(--muted)]">Read-only · straight from Base · no sign-up</p>
+      {/* Story */}
+      <section id="how" className="scroll-mt-20 py-24">
+        <span className="pill">A real wallet on Base</span>
+        <h2 className="mt-5 max-w-2xl text-4xl sm:text-5xl">What happened to <span className="serif text-[1.1em]">one</span> SanDisk buyer</h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {[
+            ['Nov 11', 'Bought', 'Paid $9,483 for 10.17 SanDisk tokens. One token was one share.', '10.17 tokens = 10.17 shares'],
+            ['Nov 20', 'SanDisk split 1 → 8', 'The wallet still has 10.17 tokens. Each token now counts as 8 shares.', '10.17 tokens = 81.33 shares'],
+            ['Today', 'Price', 'One token trades at about $688. That price is per token, not per share.', '10.17 × $688 = $6,991'],
+          ].map(([when, title, body, math], i) => (
+            <div key={when} className="card lift flex flex-col border-0">
+              <div className="flex items-center gap-3"><span className="num grid h-9 w-9 place-items-center rounded-full bg-[color:var(--accent)] text-sm text-white">{i + 1}</span><span className="num text-sm text-[color:var(--muted)]">{when}</span></div>
+              <div className="mt-6 text-xl font-semibold tracking-tight">{title}</div>
+              <p className="mt-2 flex-1 text-[color:var(--muted)]">{body}</p>
+              <div className="num mt-6 rounded-2xl bg-[#0f1013] px-4 py-3 text-sm">{math}</div>
+            </div>
+          ))}
         </div>
-        <div className="grid gap-4 md:grid-cols-6">
-          {/* split visual */}
-          <div className="bento md:col-span-4">
-            <div className="text-base font-medium tracking-tight">Splits change shares, not tokens</div>
-            <div className="text-sm text-[color:var(--muted)]">1 raw token stays 1. It just counts as 8 shares.</div>
-            <div className="relative mt-8 flex h-28 items-center justify-center gap-10">
-              <div className="relative h-20 w-20">
-                <div className="split-one absolute inset-0 grid place-items-center rounded-2xl bg-[color:var(--accent)] text-sm font-bold text-white">1 share</div>
-                <div className="absolute inset-0 grid grid-cols-4 gap-1">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="split-piece rounded-md bg-[color:var(--accent)]" style={{ animationDelay: `${i * 0.03}s` }} />)}</div>
-              </div>
-              <div className="num space-y-1 text-sm"><div><span className="text-[color:var(--muted)]">raw</span> 1.0000 <span className="text-[color:var(--good)]">same</span></div><div><span className="text-[color:var(--muted)]">shares</span> 1 → 8</div><div><span className="text-[color:var(--muted)]">cost/share</span> $720 → $90</div></div>
-            </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="rounded-[2rem] bg-red-400/10 p-7">
+            <div className="text-sm text-red-300">A normal portfolio tracker</div>
+            <div className="num mt-3 text-4xl">+$46,443 profit</div>
+            <p className="mt-3 text-[color:var(--muted)]">It multiplies 81 shares by the per-token price. The money doesn’t exist.</p>
           </div>
-          {/* versus */}
-          <div className="bento md:col-span-2">
-            <div className="text-base font-medium tracking-tight">Same wallet, two answers</div>
-            <div className="mt-6 space-y-3">
-              <div className="flex items-baseline justify-between rounded-2xl bg-red-400/10 px-3 py-2"><span className="text-xs text-[color:var(--muted)]">Tracker</span><span className="num text-xl text-[color:var(--bad)]">+705%</span></div>
-              <div className="flex items-baseline justify-between rounded-2xl bg-emerald-400/10 px-3 py-2"><span className="text-xs text-[color:var(--muted)]">Basis</span><span className="num text-xl text-[color:var(--good)]">+0.6%</span></div>
-            </div>
-          </div>
-          {/* pipeline */}
-          <div className="bento md:col-span-3">
-            <div className="text-base font-medium tracking-tight">Address in, statement out</div>
-            <div className="relative mt-8">
-              <div className="absolute left-4 right-4 top-5 h-px bg-white/10" />
-              <div className="absolute left-4 right-4 top-[18px] h-1 overflow-hidden"><div className="runner h-1 w-10 rounded-full bg-gradient-to-r from-transparent via-sky-400 to-transparent" /></div>
-              <div className="relative grid grid-cols-4 text-center text-xs">
-                {['Transfers', 'Prices', 'Splits', 'Lots'].map((t, i) => <div key={t}><div className="num mx-auto grid h-10 w-10 place-items-center rounded-full bg-[#26272c] text-xs font-bold text-white">0{i + 1}</div><div className="mt-2 text-[color:var(--muted)]">{t}</div></div>)}
-              </div>
-            </div>
-          </div>
-          {/* labels */}
-          <div className="bento md:col-span-3">
-            <div className="text-base font-medium tracking-tight">Unknown stays unknown</div>
-            <div className="mt-6 flex flex-wrap gap-2 text-[11px]">
-              {[['UNKNOWN BASIS', A], ['UNMATCHED', 'border-red-400/30 bg-red-400/10 text-red-300'], ['NO EVENT', 'border-white/15 bg-white/5 text-zinc-400'], ['HIGH', 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300'], ['MEDIUM', 'border-sky-400/30 bg-sky-400/10 text-sky-300'], ['ASSUMED', A]].map(([t, c]) => (
-                <span key={t} className={`num rounded-full border px-3 py-1 ${c}`}>{t}</span>
-              ))}
-            </div>
-            <div className="mt-4 text-sm text-[color:var(--muted)]">Gaps are flagged, never set to zero.</div>
-          </div>
-          {/* agent */}
-          <div className="bento md:col-span-4">
-            <div className="text-base font-medium tracking-tight">Just ask</div>
-            <div className="mt-5 space-y-2 text-sm">
-              <div className="ml-auto w-fit rounded-2xl rounded-br-md bg-[color:var(--accent)] px-4 py-2.5 text-white">My P&amp;L on 0xf530…fa275?</div>
-              <div className="num text-[11px] text-[color:var(--muted)]">✓ statement · ✓ corporate actions</div>
-              <div className="w-fit rounded-2xl rounded-bl-md bg-[#f4f4f1] px-4 py-2.5 text-[#0b0b0d]">Down <b>$2,492</b> on SanDisk. The split isn’t profit. <span className="font-semibold text-[color:var(--accent)] underline">PDF</span></div>
-            </div>
-          </div>
-          {/* stats */}
-          <div className="bento md:col-span-2">
-            <div className="text-base font-medium tracking-tight">Coverage</div>
-            <div className="num mt-5 space-y-2">
-              <div className="flex justify-between"><span className="text-[color:var(--muted)]">stocks</span><span className="text-xl">{stats.tokens}</span></div>
-              <Link href="/actions" className="flex justify-between hover:text-sky-400"><span className="text-[color:var(--muted)]">actions →</span><span className="text-xl text-sky-400">{stats.withAction}</span></Link>
-              <div className="flex justify-between"><span className="text-[color:var(--muted)]">price feeds</span><span className="text-xl">{stats.withFeed}</span></div>
-            </div>
+          <div className="relative overflow-hidden rounded-[2rem] bg-[color:var(--accent)] p-7 text-white">
+            <div className="pointer-events-none absolute -bottom-20 -right-12 h-52 w-52 rounded-full border-[30px] border-white/10" />
+            <div className="text-sm text-white/75">Basis</div>
+            <div className="num mt-3 text-4xl">−$2,492 loss</div>
+            <p className="mt-3 text-white/80">Paid $9,483, worth $6,991 today. That’s the real number.</p>
           </div>
         </div>
+      </section>
+
+      {/* What you get */}
+      <section className="py-16">
+        <h2 className="text-4xl sm:text-5xl">What you <span className="serif text-[1.1em]">get</span></h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {[
+            ['Your statement', 'Every stock you hold: what you paid, what it’s worth, profit or loss.', `/w/${DEMO}`, 'See an example'],
+            ['A tax report', 'Every sale matched to its purchase, gains by year. Download as CSV or PDF.', `/w/${examples[1].address}/tax`, 'See an example'],
+            ['Answers in chat', 'Ask “did I make money on SanDisk?” and get the answer with the numbers.', '/ask', 'Try the chat'],
+          ].map(([t, d, href, cta]) => (
+            <Link key={t} href={href} className="card lift group flex flex-col border-0">
+              <div className="text-xl font-semibold tracking-tight">{t}</div>
+              <p className="mt-2 flex-1 text-[color:var(--muted)]">{d}</p>
+              <span className="mt-6 text-sm font-semibold text-sky-400">{cta} <span className="inline-block transition group-hover:translate-x-1">→</span></span>
+            </Link>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-[color:var(--muted)]">Works for all {stats.tokens} tokenized stocks on Base. Just paste a wallet address: no sign-up, no wallet connection. When Basis doesn’t know what you paid, it says so instead of guessing.</p>
       </section>
 
       {/* Close */}
