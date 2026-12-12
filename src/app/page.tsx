@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import AsciiBackdrop from '@/components/AsciiBackdrop'
+import AsciiWave from '@/components/AsciiWave'
 import { tokens, multipliers } from '@/lib/data/registry'
 import examples from '../../data/examples.json'
 
@@ -15,26 +15,57 @@ export default async function Landing() {
 
   return (
     <div className="relative">
-      <div className="stage" aria-hidden><AsciiBackdrop /></div>
-
       {/* Hero */}
-      <section className="relative z-10 grid items-center gap-12 pt-10 lg:grid-cols-[1fr_440px] lg:pt-16">
-        <div>
-          <Link href="/actions" className="enter inline-flex items-center gap-2 rounded-full bg-[color:var(--panel)] px-4 py-1.5 text-xs font-medium text-[color:var(--muted)] hover:text-[color:var(--ink)]">
-            <span className="live">{stats.withAction} corporate actions on Base</span><span>→</span>
-          </Link>
-          <h1 className="enter mt-6 text-5xl font-semibold leading-[1.02] sm:text-6xl">
-            Your stock split.<br /><span className="serif text-[1.08em] text-[color:var(--accent)]">Not your profit.</span>
-          </h1>
-          <p className="enter enter-2 mt-6 max-w-md text-lg text-[color:var(--muted)]">Real cost basis and P&amp;L for tokenized stocks on Base.</p>
-          <div className="enter enter-2 mt-8 flex flex-wrap gap-3">
+      <section className="relative -mt-8 flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center text-center">
+        <div className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 opacity-90"><AsciiWave /></div>
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 bg-[radial-gradient(38%_32%_at_50%_50%,var(--paper)_35%,transparent)]" />
+        <div className="relative">
+          <div className="enter dotmatrix text-5xl text-[color:var(--accent)] sm:text-7xl">YOUR STOCK SPLIT</div>
+          <div className="enter enter-2 mt-3 inline-block -rotate-2 bg-[color:var(--accent)] px-5 py-1.5 text-4xl font-black uppercase tracking-tight text-white sm:text-6xl">Not your profit</div>
+          <p className="enter enter-2 mx-auto mt-7 max-w-md text-lg text-[color:var(--muted)]">Real cost basis and P&amp;L for tokenized stocks on Base.</p>
+          <p className="enter enter-2 num mt-1 text-sm text-[color:var(--muted)]">{stats.tokens} stocks · <span className="text-sky-400">{stats.withAction} corporate actions</span> · read-only</p>
+          <div className="enter enter-3 mt-8 flex justify-center gap-3">
             <Link href="/ask" className="btn press px-6 py-3 text-base">Ask for your statement</Link>
-            <Link href={`/w/${DEMO}`} className="btn-ghost press px-6 py-3 text-base">See a real wallet</Link>
+            <Link href={`/w/${DEMO}`} className="btn-ghost press px-6 py-3 text-base">See a real wallet ↗</Link>
           </div>
         </div>
+      </section>
 
+      {/* Timeline story */}
+      <section id="how" className="scroll-mt-20 py-24">
+        <span className="pill">A real wallet on Base</span>
+        <h2 className="mt-5 max-w-3xl text-4xl sm:text-5xl">What happened to <span className="serif text-[1.1em]">one</span> SanDisk buyer</h2>
+        <div className="relative mt-16 grid gap-10 md:grid-cols-3">
+          <div className="absolute left-[16.6%] right-[16.6%] top-[7px] hidden h-px bg-[color:var(--accent)] md:block" />
+          {[
+            ['Nov 11', 'Bought', 'Paid $9,483 for 10.17 SanDisk tokens. One token was one share.', '10.17 tokens = 10.17 shares'],
+            ['Nov 20', 'SanDisk split 1 → 8', 'Still 10.17 tokens. Each token now counts as 8 shares.', '10.17 tokens = 81.33 shares'],
+            ['Today', 'Priced per token', 'One token trades at about $688. Not per share.', '10.17 × $688 = $6,991'],
+          ].map(([when, title, body, math], i) => (
+            <div key={when} className="relative text-center">
+              <span className={`relative mx-auto block h-3.5 w-3.5 rounded-full ${i < 2 ? 'bg-[color:var(--accent)]' : 'border-2 border-white bg-[color:var(--paper)]'}`} />
+              <div className="mt-5 text-lg font-semibold">{when}</div>
+              <div className="text-sm text-[color:var(--muted)]">{title}</div>
+              <p className="mx-auto mt-4 max-w-xs text-[color:var(--muted)]">{body}</p>
+              <div className="num mx-auto mt-4 w-fit rounded-full bg-[color:var(--panel)] px-4 py-2 text-sm">{math}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1fr_440px]">
+          <div className="space-y-4">
+            <div className="rounded-[2rem] bg-red-400/10 p-7">
+              <div className="text-sm text-red-300">A normal portfolio tracker</div>
+              <div className="num mt-2 text-4xl">+$46,443 profit</div>
+              <p className="mt-2 text-[color:var(--muted)]">81 shares × the per-token price. The money doesn’t exist.</p>
+            </div>
+            <div className="relative overflow-hidden rounded-[2rem] bg-[color:var(--accent)] p-7 text-white">
+              <div className="text-sm text-white/75">Basis</div>
+              <div className="num mt-2 text-4xl">−$2,492 loss</div>
+              <p className="mt-2 text-white/80">Paid $9,483, worth $6,991 today. The real number.</p>
+            </div>
+          </div>
         {/* Product */}
-        <div className="enter enter-3 space-y-4 rounded-[2.5rem] border rule bg-[#111214] p-4">
+        <div className="space-y-4 rounded-[2.5rem] border rule bg-[#111214] p-4">
           <div className="relative overflow-hidden rounded-[2rem] bg-[color:var(--accent)] p-6 text-white">
             <div className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full border-[36px] border-white/10" />
             <div className="flex items-center justify-between">
@@ -65,67 +96,46 @@ export default async function Landing() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Story */}
-      <section id="how" className="scroll-mt-20 py-24">
-        <span className="pill">A real wallet on Base</span>
-        <h2 className="mt-5 max-w-2xl text-4xl sm:text-5xl">What happened to <span className="serif text-[1.1em]">one</span> SanDisk buyer</h2>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {[
-            ['Nov 11', 'Bought', 'Paid $9,483 for 10.17 SanDisk tokens. One token was one share.', '10.17 tokens = 10.17 shares'],
-            ['Nov 20', 'SanDisk split 1 → 8', 'The wallet still has 10.17 tokens. Each token now counts as 8 shares.', '10.17 tokens = 81.33 shares'],
-            ['Today', 'Price', 'One token trades at about $688. That price is per token, not per share.', '10.17 × $688 = $6,991'],
-          ].map(([when, title, body, math], i) => (
-            <div key={when} className="card lift flex flex-col border-0">
-              <div className="flex items-center gap-3"><span className="num grid h-9 w-9 place-items-center rounded-full bg-[color:var(--accent)] text-sm text-white">{i + 1}</span><span className="num text-sm text-[color:var(--muted)]">{when}</span></div>
-              <div className="mt-6 text-xl font-semibold tracking-tight">{title}</div>
-              <p className="mt-2 flex-1 text-[color:var(--muted)]">{body}</p>
-              <div className="num mt-6 rounded-2xl bg-[#0f1013] px-4 py-3 text-sm">{math}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="rounded-[2rem] bg-red-400/10 p-7">
-            <div className="text-sm text-red-300">A normal portfolio tracker</div>
-            <div className="num mt-3 text-4xl">+$46,443 profit</div>
-            <p className="mt-3 text-[color:var(--muted)]">It multiplies 81 shares by the per-token price. The money doesn’t exist.</p>
-          </div>
-          <div className="relative overflow-hidden rounded-[2rem] bg-[color:var(--accent)] p-7 text-white">
-            <div className="pointer-events-none absolute -bottom-20 -right-12 h-52 w-52 rounded-full border-[30px] border-white/10" />
-            <div className="text-sm text-white/75">Basis</div>
-            <div className="num mt-3 text-4xl">−$2,492 loss</div>
-            <p className="mt-3 text-white/80">Paid $9,483, worth $6,991 today. That’s the real number.</p>
-          </div>
         </div>
       </section>
 
-      {/* What you get */}
+      {/* What you get: list */}
       <section className="py-16">
         <h2 className="text-4xl sm:text-5xl">What you <span className="serif text-[1.1em]">get</span></h2>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 overflow-hidden rounded-[2rem] border rule">
           {[
-            ['Your statement', 'Every stock you hold: what you paid, what it’s worth, profit or loss.', `/w/${DEMO}`, 'See an example'],
-            ['A tax report', 'Every sale matched to its purchase, gains by year. Download as CSV or PDF.', `/w/${examples[1].address}/tax`, 'See an example'],
-            ['Answers in chat', 'Ask “did I make money on SanDisk?” and get the answer with the numbers.', '/ask', 'Try the chat'],
-          ].map(([t, d, href, cta]) => (
-            <Link key={t} href={href} className="card lift group flex flex-col border-0">
-              <div className="text-xl font-semibold tracking-tight">{t}</div>
-              <p className="mt-2 flex-1 text-[color:var(--muted)]">{d}</p>
-              <span className="mt-6 text-sm font-semibold text-sky-400">{cta} <span className="inline-block transition group-hover:translate-x-1">→</span></span>
+            ['▤', 'Your statement', 'Every stock you hold: what you paid, what it’s worth, profit or loss.', 'Holdings', `/w/${DEMO}`],
+            ['%', 'Tax report', 'Every sale matched to its purchase. Gains by year, CSV or PDF.', 'Realised', `/w/${examples[1].address}/tax`],
+            ['≡', 'Lots', 'Each purchase kept in raw tokens, so a split never edits what you paid.', 'Cost basis', `/w/${DEMO}/lots`],
+            ['✦', 'Chat', 'Ask “did I make money on SanDisk?” and get the numbers back.', 'Agent', '/ask'],
+            ['⇅', 'Corporate actions', `All ${stats.withAction} splits and dividends on Base, read from the chain.`, 'Public', '/actions'],
+          ].map(([icon, t, d, tag, href]) => (
+            <Link key={t} href={href} className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-t rule px-5 py-4 transition first:border-t-0 hover:bg-white/[.03] md:grid-cols-[auto_220px_1fr_140px_auto]">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[color:var(--accent)] text-white">{icon}</span>
+              <span className="font-semibold">{t}</span>
+              <span className="hidden text-sm text-[color:var(--muted)] md:block">{d}</span>
+              <span className="hidden items-center gap-2 text-sm text-sky-400 md:flex"><span className="h-1.5 w-1.5 rounded-full bg-sky-400" />{tag}</span>
+              <span className="rounded-full border rule px-4 py-1.5 text-sm transition group-hover:bg-white group-hover:text-black">Open ↗</span>
             </Link>
           ))}
         </div>
-        <p className="mt-8 text-sm text-[color:var(--muted)]">Works for all {stats.tokens} tokenized stocks on Base. Just paste a wallet address: no sign-up, no wallet connection. When Basis doesn’t know what you paid, it says so instead of guessing.</p>
+        <p className="mt-6 text-sm text-[color:var(--muted)]">No sign-up, no wallet connection. When Basis doesn’t know what you paid, it says so instead of guessing.</p>
       </section>
 
       {/* Close */}
-      <section className="relative mb-16 overflow-hidden rounded-[2.5rem] bg-[color:var(--accent)] px-6 py-16 text-center text-white">
-        <div className="pointer-events-none absolute -bottom-32 -right-20 h-80 w-80 rounded-full border-[48px] border-white/10" />
-        <h2 className="relative text-4xl font-semibold sm:text-5xl">See your <span className="serif text-[1.1em]">real</span> P&amp;L.</h2>
-        <div className="relative mt-8 flex justify-center gap-3"><Link href="/ask" className="press rounded-full bg-white px-6 py-3 font-semibold text-[#0b0b0d]">Ask for your statement</Link><Link href={`/w/${DEMO}`} className="press rounded-full bg-black/80 px-6 py-3 font-semibold">See a real wallet</Link></div>
+      <section className="relative mb-16 overflow-hidden rounded-[2.5rem] border rule bg-[color:var(--panel)] px-6 py-24 text-center">
+        <div className="absolute inset-0 opacity-80"><AsciiWave mid={0.62} amp={0.18} band={0.5} dense /></div>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_45%_at_50%_45%,var(--panel)_40%,transparent)]" />
+        <h2 className="relative text-4xl sm:text-5xl">See your <span className="serif text-[1.1em]">real</span> P&amp;L.</h2>
+        <p className="relative mt-3 text-[color:var(--muted)]">Paste a wallet. Get the statement in about ten seconds.</p>
+        <div className="relative mt-8 flex justify-center gap-3"><Link href="/ask" className="btn press px-6 py-3">Ask for your statement</Link><Link href={`/w/${DEMO}`} className="btn-ghost press px-6 py-3">See a real wallet ↗</Link></div>
       </section>
+
+      {/* Floating CTA */}
+      <div className="fixed bottom-5 right-5 z-30 hidden items-center gap-3 rounded-full border rule bg-[color:var(--panel)] py-1.5 pl-5 pr-1.5 shadow-2xl sm:flex">
+        <span className="text-sm">Got a wallet on Base?</span>
+        <Link href="/ask" className="btn press px-5 py-2">Check it</Link>
+      </div>
     </div>
   )
 }

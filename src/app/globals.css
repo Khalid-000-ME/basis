@@ -1,5 +1,5 @@
 @import "tailwindcss";
-:root { color-scheme: dark; --paper: #0b0b0d; --panel: #18191d; --ink: #eef1f8; --rule: rgba(255,255,255,.07); --muted: #8a90a0; --accent: #2f6bff; --good: #4ade80; --warn: #fbbf24; --bad: #f87171; }
+:root { color-scheme: dark; --paper: #111113; --panel: #18191d; --ink: #eef1f8; --rule: rgba(255,255,255,.07); --muted: #8a90a0; --accent: #2f6bff; --good: #4ade80; --warn: #fbbf24; --bad: #f87171; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-sans), system-ui, sans-serif; letter-spacing: -0.011em; }
 .num { font-variant-numeric: tabular-nums; font-family: var(--font-mono), ui-monospace, monospace; letter-spacing: -0.04em; }
 h1, h2, .font-display { font-family: var(--font-sans), sans-serif; letter-spacing: -0.045em; font-weight: 600; }
@@ -53,3 +53,5 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) { .ascii { font-size: 7px; line-height: 8px; } }
 
 tbody tr { transition: background .15s; } tbody tr:hover { background: rgba(255,255,255,.025); }
+
+.dotmatrix { font-family: var(--font-dots), monospace; font-weight: 900; letter-spacing: .02em; line-height: 1; }

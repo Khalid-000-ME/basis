@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { Geist, Geist_Mono, Instrument_Serif, Doto } from 'next/font/google'
 import Link from 'next/link'
 import Providers from '@/components/Providers'
 import Logo from '@/components/Logo'
@@ -7,6 +7,7 @@ import './globals.css'
 
 const sans = Geist({ variable: '--font-sans', subsets: ['latin'] })
 const mono = Geist_Mono({ variable: '--font-mono', subsets: ['latin'] })
+const dots = Doto({ variable: '--font-dots', subsets: ['latin'], weight: '900' })
 const serif = Instrument_Serif({ variable: '--font-serif', subsets: ['latin'], weight: '400', style: ['normal', 'italic'] })
 
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="overflow-x-clip">
-      <body className={`${sans.variable} ${mono.variable} ${serif.variable} min-h-screen overflow-x-clip antialiased`}>
+      <body className={`${sans.variable} ${mono.variable} ${serif.variable} ${dots.variable} min-h-screen overflow-x-clip antialiased`}>
         <Providers>
           <header className="sticky top-0 z-20 border-b rule bg-[color:var(--paper)]">
             <nav className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-4">
