@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import Markdown from './Markdown'
 import { Badge, usd, signed, tone, num } from './ui'
+import DownloadPdf from './DownloadPdf'
 
 type Step = { id: string; name: string; args: any; ok?: boolean; result?: any; error?: string }
 type Turn = { role: 'user' | 'assistant'; content: string; steps?: Step[]; model?: string; error?: string; pending?: boolean }
@@ -38,7 +39,10 @@ function StatementCard({ r }: { r: any }) {
     <div className="mt-2 overflow-hidden rounded-md border rule bg-white">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b rule px-3 py-2 text-xs">
         <span className="num text-[color:var(--muted)]">{r.address.slice(0, 8)}…{r.address.slice(-6)} · {r.method} · history {r.history}</span>
-        <Link href={r.links.holdings} className="font-medium underline">Open full statement →</Link>
+        <span className="flex items-center gap-3">
+          <DownloadPdf address={r.address} method={r.method} className="btn-ghost py-1 text-xs" />
+          <Link href={r.links.holdings} className="font-medium underline">Open full statement →</Link>
+        </span>
       </div>
       <div className="grid grid-cols-3 gap-2 px-3 py-3 text-center">
         <div><div className="eyebrow">Value</div><div className="num font-semibold">{usd(r.totals.valueUsd)}</div></div>
