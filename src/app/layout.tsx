@@ -18,11 +18,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${sans.variable} ${mono.variable} min-h-screen antialiased`}>
         <Providers>
           <header className="border-b rule">
-            <nav className="mx-auto flex max-w-6xl items-baseline gap-6 px-5 py-4">
+            <nav className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-4">
               <Link href="/" className="text-xl font-bold tracking-tight">Basis<span className="text-[color:var(--accent)]">.</span></Link>
+              <Link href="/#how" className="hidden text-sm text-[color:var(--muted)] hover:text-[color:var(--ink)] sm:block">How it works</Link>
               <Link href="/actions" className="text-sm text-[color:var(--muted)] hover:text-[color:var(--ink)]">Corporate actions</Link>
-              <span className="ml-auto hidden text-xs text-[color:var(--muted)] sm:block">Tokenized stocks on Base · read-only · no wallet connection</span>
-            </nav>
+              <Link href="/ask" className="btn press ml-auto">Ask for your statement</Link>
+                          </nav>
           </header>
           <main className="mx-auto max-w-6xl px-5 py-8">{children}</main>
           <footer className="mx-auto max-w-6xl border-t rule px-5 py-6 text-xs text-[color:var(--muted)]">

@@ -11,3 +11,18 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-sans
   .td { @apply border-b border-[color:var(--rule)]/60 px-3 py-2 align-top text-sm; }
   .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--muted)]; }
 }
+@layer components {
+  .frame { @apply rounded-md border border-[color:var(--rule)] bg-white shadow-[0_24px_60px_-30px_rgba(27,27,24,0.35)]; }
+  .lift { transition: transform .2s ease, border-color .2s ease; }
+  .lift:hover { transform: translateY(-2px); border-color: var(--ink); }
+  .press { transition: transform .12s ease, opacity .12s ease; display: inline-block; }
+  .press:hover { transform: translateY(-1px); }
+  .press:active { transform: translateY(1px) scale(.98); }
+  .draw { background: linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s ease; }
+  .group:hover .draw { background-size: 100% 1px; }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.enter { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
+.enter-2 { animation-delay: .15s; }
+@media (prefers-reduced-motion: reduce) { .enter, .lift, .press { animation: none; transition: none; } }
+html { scroll-behavior: smooth; }
