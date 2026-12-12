@@ -1,0 +1,13 @@
+@import "tailwindcss";
+:root { --paper: #f7f5f0; --ink: #1b1b18; --rule: #d9d4c7; --muted: #6b675d; --accent: #0b5d3b; --warn: #a15c00; --bad: #a3261b; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-sans), system-ui, sans-serif; }
+.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono), ui-monospace, monospace; }
+@layer components {
+  .rule { @apply border-[color:var(--rule)]; }
+  .card { @apply rounded-md border border-[color:var(--rule)] bg-white/70 p-5; }
+  .btn { @apply rounded-md bg-[color:var(--ink)] px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-40; }
+  .btn-ghost { @apply rounded-md border border-[color:var(--rule)] bg-white px-3 py-1.5 text-sm hover:border-[color:var(--ink)]; }
+  .th { @apply border-b border-[color:var(--rule)] px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]; }
+  .td { @apply border-b border-[color:var(--rule)]/60 px-3 py-2 align-top text-sm; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--muted)]; }
+}
